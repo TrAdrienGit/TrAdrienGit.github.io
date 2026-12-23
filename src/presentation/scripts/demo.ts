@@ -8,7 +8,6 @@ const app = document.querySelector<HTMLElement>('#app')!;
 const listeners = new Set<(theme: 'light' | 'dark') => void>();
 const isTheme = (value: unknown): value is 'light' | 'dark' => value === 'light' || value === 'dark';
 
-if (window.parent !== window) root.classList.add('framed');
 const asked = new URLSearchParams(location.search).get('theme');
 if (isTheme(asked)) root.dataset.theme = asked;
 
@@ -18,6 +17,11 @@ window.addEventListener('message', (event) => {
   root.dataset.theme = theme;
   for (const listener of listeners) listener(theme);
 });
+
+/** Tells the page of the project what to show around the frame. */
+const tell = (demo: 'ready' | 'failed') => window.parent !== window && window.parent.postMessage({ demo }, '*');
+window.addEventListener('error', () => 'ready' in app.dataset || tell('failed'));
+window.addEventListener('unhandledrejection', () => 'ready' in app.dataset || tell('failed'));
 
 const folder = `/demos/${app.dataset.slug}`;
 const [css, { default: mount }] = await Promise.all([styles[`${folder}/style.css`](), demos[`${folder}/main.ts`]()]);
@@ -32,3 +36,4 @@ await mount({
   reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
 app.dataset.ready = '';
+tell('ready');

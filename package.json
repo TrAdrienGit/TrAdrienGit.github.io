@@ -18,6 +18,7 @@
     "sync": "node tools/sync-github.mjs",
     "leaks": "node tools/check-leaks.mjs dist",
     "test": "vitest run",
+    "check:firefox": "node tools/check-firefox.mjs",
     "check:demo": "node tools/check-demo.mjs",
     "test:e2e": "playwright test"
   },

@@ -37,9 +37,10 @@ const name = p.name.replaceAll('_', ' ');
     </header>
 
     <section class="demo wrap" aria-label={t.tryDemo}>
-      <div class="frame" data-src={demo} data-sandbox={sandbox} data-title={`${t.tryDemo} : ${name}`}>
+      <div class="frame" data-src={demo} data-sandbox={sandbox} data-title={`${t.tryDemo} : ${name}`} data-retry={t.demoRetry} data-original={original || undefined}>
         {p.cover && <Picture media={p.cover} lang={lang} eager name={`cover-${p.slug}`} />}
-        <a class="button start" href={demo}><Icon name="play" />{t.startDemo}</a>
+        <a class="start" href={demo}><span class="button"><Icon name="play" />{t.startDemo}</span></a>
+        <p class="wait" role="status" data-loading={t.demoLoading} data-failed={t.demoFailed}></p>
       </div>
       <p class="note"><span>{p.origin === 'internship' ? t.internshipNote : original ? t.demoOriginal : t.demoRebuilt}</span><a class="link" href={demo}>{t.openLarge}</a></p>
     </section>
@@ -75,20 +76,33 @@ const name = p.name.replaceAll('_', ' ');
 </script>
 
 <style>
-  .band { background: var(--field); color: var(--on-field); padding-block: clamp(2rem, 5vw, 4.5rem) clamp(7rem, 15vw, 15rem); }
-  h1 { font-size: clamp(2.5rem, 8.2vw, 8.5rem); font-weight: 850; font-stretch: 122%; line-height: .95; overflow-wrap: anywhere; }
-  .lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; margin-top: clamp(1.2rem, 2.5vw, 2.2rem); align-items: end; }
+  .band { background: var(--field); color: var(--on-field); padding-block: clamp(1.8rem, 3.2vw, 3rem) clamp(7rem, 15vw, 15rem); }
+  h1 { font-size: clamp(2.5rem, 6.4vw, 6.6rem); font-weight: 850; font-stretch: 122%; line-height: .95; overflow-wrap: anywhere; }
+  .lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; margin-top: clamp(1rem, 1.6vw, 1.5rem); align-items: end; }
   .lead p:first-child { font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.42; max-width: 44rem; }
   .where { text-align: right; font-weight: 600; }
   .where a { display: inline-block; padding: .4rem 0; }
   .band :focus-visible { outline-color: var(--on-field); }
 
   .demo { margin-top: clamp(-13rem, -13vw, -5.5rem); }
-  .frame { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ground-2); aspect-ratio: 16/10; max-height: calc(100svh - 6.5rem); min-height: 20rem; width: 100%; display: grid; box-shadow: 0 1.5rem 4rem -1.5rem rgb(0 0 0 / .35); }
+  .frame { position: relative; border-radius: var(--radius); overflow: clip; isolation: isolate; background: var(--ground-2); aspect-ratio: 16/10; max-height: calc(100svh - 15rem); min-height: 22rem; width: 100%; box-shadow: 0 1.5rem 4rem -1.5rem rgb(0 0 0 / .35); }
   .frame :global(img) { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .start { place-self: center; position: relative; font-size: 1.15rem; min-height: 3.6rem; padding-inline: 1.7rem; background: #0f1013; color: #fff; }
-  .start:hover { background: var(--blue); }
-  .frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--ground); }
+  /* Shorter before the start, so that the button is in sight on arrival; then as tall as the screen allows. */
+  .frame[data-state] { max-height: calc(100svh - 6.5rem); }
+  /* The whole picture starts the demo. The veil keeps the button readable on any picture. */
+  .start, .wait { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 1.2rem; background: rgb(12 13 17 / .46); color: #fff; text-decoration: none; transition: background-color .25s; }
+  /* Centred, but never below the bottom of the screen: a long name pushes the picture down. */
+  .start { place-content: stretch; place-items: center; }
+  .start .button { position: sticky; bottom: 1.5rem; min-height: clamp(4rem, 7vw, 5.6rem); padding-inline: clamp(1.6rem, 3.4vw, 3rem); gap: .8rem; background: #fff; color: #0f1013; font-size: clamp(1.25rem, 2.3vw, 1.85rem); font-weight: 720; letter-spacing: -.015em; }
+  .start :global(svg) { width: 1.05em; height: 1.05em; }
+  .start:hover { background: rgb(12 13 17 / .3); }
+  .start:hover .button, .start:focus-visible .button { background: var(--blue); color: #fff; }
+  .start:focus-visible { outline: 0; }
+  .start:focus-visible .button { outline: 3px solid #fff; outline-offset: 4px; }
+  .wait { background: rgb(12 13 17 / .72); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 640; }
+  .wait:empty { display: none; }
+  .wait :global(button) { min-height: 3.2rem; padding-inline: 1.5rem; border: 0; border-radius: var(--radius); background: #fff; color: #0f1013; font-weight: 680; }
+  .frame :global(iframe) { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; background: var(--ground); }
   .note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; padding-top: .9rem; color: var(--ink-2); }
   .note a { color: var(--ink); }
 

@@ -26,7 +26,8 @@ const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inl
   </head>
   <body>
     <header class="demo-bar">
-      <a href={projectPath(project.slug, lang)}><Icon name="arrow" />{t.closeDemo}</a>
+      {/* Never inside the frame: it would open the page of the project within itself. */}
+      <a href={projectPath(project.slug, lang)} target="_top"><Icon name="arrow" />{t.closeDemo}</a>
       <h1>{name}</h1>
     </header>
     <main id="app" data-slug={project.slug} data-lang={lang}></main>
@@ -37,10 +38,10 @@ const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inl
 </html>
 
 <style is:global>
-  .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1rem; height: 3rem; background: var(--ink); color: var(--ground); flex: none; }
+  .demo-bar { display: none; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1rem; height: 3rem; background: var(--ink); color: var(--ground); flex: none; }
   .demo-bar a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: inherit; font-weight: 600; text-decoration: none; }
   .demo-bar a:hover { text-decoration: underline; }
   .demo-bar svg { width: 1.1rem; rotate: 180deg; }
   .demo-bar h1 { font-size: 1rem; margin: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .framed .demo-bar { display: none; }
+  .alone .demo-bar { display: flex; }
 </style>

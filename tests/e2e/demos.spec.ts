@@ -41,3 +41,29 @@ for (const project of projects) {
     });
   });
 }
+
+const [first] = projects;
+
+for (const size of [{ width: 1366, height: 650 }, { width: 1440, height: 900 }, { width: 1920, height: 950 }]) {
+  test(`the start button is in sight on arrival, ${size.width} by ${size.height}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    for (const { slug } of projects) {
+      await page.goto(`/projets/${slug}/`);
+      const box = (await page.locator('.start .button').boundingBox())!;
+      expect(box.y + box.height, slug).toBeLessThanOrEqual(size.height);
+    }
+  });
+}
+
+test('a demo that cannot start says so, and can be tried again', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route('**/_astro/main.*.js', (route) => route.abort());
+  await page.goto(`/projets/${first.slug}/`);
+  await page.getByRole('link', { name: 'Lancer la démo' }).click();
+  await expect(page.locator('.wait')).toContainText("La démo n'a pas démarré.");
+  // Its way back would open the page of the project inside itself.
+  await expect(page.frameLocator('.frame iframe').locator('.demo-bar')).toBeHidden();
+  await page.unroute('**/_astro/main.*.js');
+  await page.getByRole('button', { name: 'Réessayer' }).click();
+  await expect(page.locator('.frame')).toHaveAttribute('data-state', 'running');
+});

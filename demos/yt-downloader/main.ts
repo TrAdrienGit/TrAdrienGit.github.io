@@ -102,6 +102,8 @@ export default function mount({ root, lang, reducedMotion }: DemoContext) {
     return s('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' }, s('path', { d: 'm4 4 8 8m0-8-8 8' }));
   }
 
+  let ready = false;
+
   function closeDialog() {
     active.open = false;
     drawDialog();
@@ -184,7 +186,8 @@ export default function mount({ root, lang, reducedMotion }: DemoContext) {
     drawDialog();
     drawTabs();
     drawPanel();
-    cancelButton.focus();
+    // The opening scene must not take the focus: a browser refuses it inside a frame nobody has clicked.
+    if (ready) cancelButton.focus();
     tick.wake();
   }
 
@@ -384,4 +387,5 @@ export default function mount({ root, lang, reducedMotion }: DemoContext) {
   log(false, JSON.stringify({ type: 'formats', id: VIDEOS[0].id, video: listQualities(VIDEOS[0].streams).map((q) => q.id) }));
   tabs[0].open = true;
   drawAll();
+  ready = true;
 }
