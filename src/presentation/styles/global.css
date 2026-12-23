@@ -3,6 +3,7 @@
 @view-transition { navigation: auto; }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; background: var(--ground); }
 body {
   margin: 0;
