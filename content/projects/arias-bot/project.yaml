@@ -1,0 +1,19 @@
+name: Arias_bot
+repository: TrAdrienGit/Arias_bot
+visibility: public
+linked: true
+rank: standard
+order: 22
+from: 2022-12
+to: 2023-01
+languages: [Python, SQL, HTML, CSS]
+frameworks: [discord.py, Flask, MySQL, API Twitch]
+domains: [back-end, tool]
+demo: { kind: rebuilt }
+field: { ground: "#f7b9d0", ink: "#3a0b20" }
+syncedCommit: a90d2674021357a922ce586b53ff30e8d3097489
+cover:
+  file: cover.webp
+  alt:
+    fr: Salon de commandes d'Arias_bot après une mise à jour, avec la liste commune et les bannis de chaque chaîne
+    en: Arias_bot command channel after an update, with the shared list and the bans of each channel

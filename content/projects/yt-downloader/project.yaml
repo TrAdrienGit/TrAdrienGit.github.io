@@ -1,0 +1,19 @@
+name: YT-Downloader
+repository: TrAdrienGit/YT-Downloader
+visibility: private
+linked: false
+rank: standard
+order: 25
+from: 2026-11
+to: 2026-12
+languages: [JavaScript, Python, PowerShell]
+frameworks: [WebExtensions, yt-dlp, FFmpeg]
+domains: [tool, front-end]
+demo: { kind: rebuilt }
+field: { ground: "#c4121e", ink: "#ffffff" }
+syncedCommit: 311b1d8dc5718efbb008ff7e1fd6c68de5b69094
+cover:
+  file: cover.webp
+  alt:
+    fr: Page vidéo inventée avec la fenêtre de choix du format et de la qualité, et le journal des échanges à droite
+    en: Made-up video page with the format and quality dialog, and the message log on the right

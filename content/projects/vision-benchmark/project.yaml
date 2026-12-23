@@ -16,3 +16,8 @@ cover:
   alt:
     fr: Banc de mesure avec un rayon dessiné, les boîtes détectées, le tableau des trois modèles fictifs et leurs courbes précision-rappel
     en: Benchmark screen with a drawn shelf, the detected boxes, the table of three made-up models and their precision-recall curves
+scene:
+  file: scene.webp
+  alt:
+    fr: Un rayon dessiné avec les boîtes détectées, le tableau des trois modèles fictifs et leurs courbes précision-rappel
+    en: A drawn shelf with the detected boxes, the table of three made-up models and their precision-recall curves

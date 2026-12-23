@@ -54,3 +54,12 @@ code { font-family: var(--mono); font-size: .9em; }
 @media print {
   header.site, footer.site, .demo, .no-print { display: none !important; }
 }
+
+/* Coloured scenes of the home page. */
+.scene { background: var(--field); color: var(--on-field); overflow: clip; }
+.scene h2 a { text-decoration: none; }
+.scene h2 a:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+.scene .button { background: var(--on-field); color: var(--field); }
+.scene .button:hover { background: color-mix(in oklab, var(--on-field) 82%, var(--field)); }
+.scene :focus-visible { outline-color: var(--on-field); }
+.scene img { border-radius: var(--radius); }

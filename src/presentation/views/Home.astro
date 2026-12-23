@@ -4,6 +4,7 @@ import { cvFile, projectPath, ROUTES, say, strings } from '@/bll/i18n';
 import { listProjects, readCv, readProfile } from '@/dal/content';
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
+import Showcase from '../components/Showcase.astro';
 import Picture from '../components/Picture.astro';
 
 interface Props { lang: Lang }
@@ -18,8 +19,9 @@ const path = (p: Project) => projectPath(p.slug, lang);
 const lead = find('level-up');
 const system = ['phantasmon-client', 'phantasmon-backend', 'phantasmon-events'].map(find).filter((p): p is Project => !!p);
 const show = find('battle-showtime');
+const vision = find('vision-benchmark');
 const pair = ['ui-designer', 'server-monitor'].map(find).filter((p): p is Project => !!p);
-const staged = new Set([lead, show, ...system, ...pair].map((p) => p?.slug));
+const staged = new Set([lead, show, vision, ...system, ...pair].map((p) => p?.slug));
 const rest = projects.filter((p) => !staged.has(p.slug));
 const systemText = {
   fr: { title: 'Phantasmon', text: "Un mod Minecraft, un serveur et un module d'événements qui forment un seul système : créatures sur mesure, échanges, combats et tournois en temps réel." },
@@ -47,19 +49,7 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
     </div>
   </section>
 
-  {lead && (
-    <section class="scene lead" style={colors(lead)}>
-      <div class="wrap">
-        <div class="words">
-          <h2><a href={path(lead)}>{lead.name}</a></h2>
-          <p>{lead.text[lang].short}</p>
-          <p class="tech">{[...lead.languages, ...lead.frameworks].slice(0, 5).join(', ')}</p>
-          <a class="button" href={path(lead)}>{t.tryDemo}<Icon name="arrow" /></a>
-        </div>
-        {lead.cover && <a class="shot" href={path(lead)} tabindex="-1" aria-hidden="true"><Picture media={lead.cover} lang={lang} name={`cover-${lead.slug}`} decorative /></a>}
-      </div>
-    </section>
-  )}
+  {lead && <Showcase project={lead} lang={lang} />}
 
   {system.length > 0 && (
     <section class="scene system" style={colors(system[0])}>
@@ -80,17 +70,6 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
     </section>
   )}
 
-  {show && (
-    <section class="scene show" style={colors(show)}>
-      {(show.scene ?? show.cover) && <Picture media={(show.scene ?? show.cover)!} lang={lang} decorative />}
-      <div class="wrap">
-        <h2><a href={path(show)}>{show.name}</a></h2>
-        <p>{show.text[lang].short}</p>
-        <a class="button" href={path(show)}>{t.tryDemo}<Icon name="arrow" /></a>
-      </div>
-    </section>
-  )}
-
   {pair.length > 0 && (
     <div class="pair">
       {pair.map((p) => (
@@ -105,6 +84,19 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
       ))}
     </div>
   )}
+
+  {show && (
+    <section class="scene show" style={colors(show)}>
+      {(show.scene ?? show.cover) && <Picture media={(show.scene ?? show.cover)!} lang={lang} decorative />}
+      <div class="wrap">
+        <h2><a href={path(show)}>{show.name}</a></h2>
+        <p>{show.text[lang].short}</p>
+        <a class="button" href={path(show)}>{t.tryDemo}<Icon name="arrow" /></a>
+      </div>
+    </section>
+  )}
+
+  {vision && <Showcase project={vision} lang={lang} flip />}
 
   {rest.length > 0 && (
     <section class="also wrap">
@@ -155,21 +147,8 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
   .pitch { font-size: 1.15rem; max-width: 34rem; }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 1.4rem; }
 
-  .scene { background: var(--field); color: var(--on-field); overflow: clip; }
-  .scene h2 a { text-decoration: none; }
-  .scene h2 a:hover { text-decoration: underline; text-decoration-thickness: .06em; }
-  .scene .button { background: var(--on-field); color: var(--field); }
-  .scene .button:hover { background: color-mix(in oklab, var(--on-field) 82%, var(--field)); }
-  .scene :focus-visible { outline-color: var(--on-field); }
-  .scene img { border-radius: var(--radius); }
   .shot { display: block; }
 
-  .lead .wrap { display: grid; grid-template-columns: minmax(17rem, 4fr) 8fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3.5rem, 8vw, 8rem); max-width: none; padding-right: 0; }
-  .lead h2 { font-size: clamp(2.8rem, 6.5vw, 6.6rem); }
-  .lead .words > * + * { margin-top: 1.3rem; }
-  .lead .words p { max-width: 32rem; font-size: 1.12rem; }
-  .lead .tech { font-weight: 640; }
-  .lead img { width: 100%; border-radius: var(--radius) 0 0 var(--radius); }
 
   .system .wrap { padding-block: clamp(3.5rem, 8vw, 8rem); }
   .system .head { display: grid; grid-template-columns: auto minmax(14rem, 1fr); gap: 1rem clamp(2rem, 6vw, 6rem); align-items: end; }
@@ -212,7 +191,7 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
   .path .link { grid-column: 2; justify-self: start; }
 
   @media (max-width: 60rem) {
-    .intro, .lead .wrap, .system .head, .path .wrap { grid-template-columns: minmax(0, 1fr); }
+    .intro, .system .head, .path .wrap { grid-template-columns: minmax(0, 1fr); }
     .path ol, .path .link { grid-column: 1; }
     .path h2 { grid-row: auto; }
     .system ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
