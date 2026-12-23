@@ -1,0 +1,76 @@
+---
+import type { Lang } from '@/bo/project';
+import { cvFile, ROUTES, strings } from '@/bll/i18n';
+import { readCv, readProfile } from '@/dal/content';
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings(lang);
+const cv = readCv();
+const profile = readProfile();
+const strong = (item: string) => item.replaceAll('**', '');
+---
+<Page lang={lang} current="resume" title={`${t.nav.resume} | ${profile.name}`} description={cv.summary[lang]} other={ROUTES.resume[lang === 'fr' ? 'en' : 'fr']}>
+  <div class="wrap top">
+    <h1>{t.nav.resume}</h1>
+    <div>
+      <p>{cv.summary[lang]}</p>
+      <p class="get"><a class="button" href={cvFile(lang)} download>{t.downloadCv}<Icon name="download" /></a><span class="quiet">{t.pdfNote}</span></p>
+    </div>
+  </div>
+  {[{ title: t.experience, entries: cv.experience }, { title: t.education, entries: cv.education }].map(({ title, entries }) => (
+    <section class="wrap part">
+      <h2>{title}</h2>
+      <ol>
+        {entries.map((e) => (
+          <li>
+            <h3>{e.title[lang]}</h3>
+            <p>{e.place}{e.city && `, ${e.city}`}</p>
+            <p class="quiet">{e.period[lang]}</p>
+            {e.details[lang].length > 0 && <ul>{e.details[lang].map((d) => <li>{d}</li>)}</ul>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <section class="skills">
+    <div class="wrap">
+      <h2>{t.skills}</h2>
+      <dl>
+        {cv.skills.map((g) => (
+          <div><dt>{g.name[lang]}</dt><dd>{g.items.map((i) => <span class:list={{ strong: i.startsWith('**') }}>{strong(i)}</span>)}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section class="wrap part rest">
+    <h2>{t.languages}</h2><ul class="plain">{cv.languages.map((l) => <li>{l[lang]}</li>)}</ul>
+    <h2>{t.interests}</h2><ul class="plain">{cv.interests.map((l) => <li>{l[lang]}</li>)}</ul>
+  </section>
+</Page>
+
+<style>
+  .top { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: 1.2rem 3rem; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 6vw, 6rem); }
+  h1 { font-size: clamp(3rem, 8.6vw, 9.5rem); font-weight: 850; font-stretch: 125%; line-height: .9; margin-left: -.04em; }
+  .top p { font-size: 1.15rem; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.3rem; }
+  .get span { font-size: 1rem; }
+  .part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); padding-bottom: clamp(4rem, 8vw, 8rem); }
+  .part h2 { font-size: clamp(1.8rem, 3.2vw, 3rem); }
+  ol > li { padding-block: 1.6rem; border-top: 1px solid var(--line); }
+  ol > li:first-child { border: 0; padding-top: .3rem; }
+  h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); margin-bottom: .35rem; }
+  ol ul { margin-top: .8rem; padding-left: 1.1em; list-style: disc; display: grid; gap: .35rem; max-width: 46rem; }
+  .skills { background: var(--ground-2); }
+  .skills .wrap { padding-block: clamp(3.5rem, 7vw, 7rem); }
+  .skills dl { margin-top: 2rem; display: grid; gap: 1.8rem; }
+  .skills div div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: .3rem clamp(2rem, 6vw, 6rem); align-items: baseline; }
+  .skills dt { color: var(--ink-2); }
+  .skills dd { display: flex; flex-wrap: wrap; gap: .1em .8em; font-size: clamp(1.25rem, 2.3vw, 2.05rem); letter-spacing: -.02em; line-height: 1.25; font-weight: 380; }
+  .skills .strong { font-weight: 780; font-stretch: 112%; }
+  .rest { padding-top: clamp(3.5rem, 7vw, 7rem); }
+  .plain { font-size: 1.15rem; display: grid; gap: .4rem; align-content: start; padding-top: .5rem; margin-bottom: 1.5rem; }
+  @media (max-width: 60rem) { .top, .part, .skills div div { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+import type { Lang } from '@/bo/project';
+import { cvFile, ROUTES, strings } from '@/bll/i18n';
+import { readProfile } from '@/dal/content';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Same page in the other language. */
+  other: string;
+  image?: string;
+  current?: 'projects' | 'resume';
+}
+const { lang, title, description, other, image = '/media/home/share.png', current } = Astro.props;
+const t = strings(lang);
+const profile = readProfile();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const [fr, en] = lang === 'fr' ? [canonical, new URL(other, Astro.site)] : [new URL(other, Astro.site), canonical];
+const csp = [
+  "default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'",
+  "connect-src 'self'", "frame-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'",
+].join('; ');
+---
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script is:inline src="/theme.js"></script>
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={fr} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <link rel="alternate" hreflang="x-default" href={fr} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="site">
+      <div class="wrap bar">
+        <a class="name" href={ROUTES.home[lang]}>{profile.name}</a>
+        <nav aria-label={t.menu}>
+          <a href={ROUTES.projects[lang]} aria-current={current === 'projects' ? 'page' : undefined}>{t.nav.projects}</a>
+          <a href={ROUTES.resume[lang]} aria-current={current === 'resume' ? 'page' : undefined}>{t.nav.resume}</a>
+          <a href="#contact">{t.nav.contact}</a>
+        </nav>
+        <div class="tools">
+          <a class="lang" href={other} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'}>
+            <span aria-hidden="true">{t.otherLangShort}</span><span class="sr">{t.otherLang}</span>
+          </a>
+          <button class="theme" type="button" data-dark={t.toDark} data-light={t.toLight} aria-label={t.toDark}>
+            <Icon name="theme" />
+          </button>
+          <a class="cv" href={cvFile(lang)} download aria-label={t.downloadCv}>CV <Icon name="download" /></a>
+        </div>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="site" id="contact">
+      <div class="wrap">
+        <h2>{t.contactTitle}</h2>
+        <p class="when">{profile.availability[lang]}. {profile.places[lang]}.</p>
+        <p class="mail">
+          <a data-mail={btoa(profile.email)} href="#contact">{profile.email.replace('@', lang === 'fr' ? ' (arobase) ' : ' (at) ')}</a>
+          <button type="button" data-copy={btoa(profile.email)} data-done={t.copied}>{t.copyEmail}</button>
+        </p>
+        <ul class="ways">
+          <li><a href={`tel:${profile.phone.href}`}>{profile.phone.display}</a></li>
+          {profile.linkedin && <li><a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>}
+          <li><a href={profile.github} rel="me noopener" target="_blank">GitHub</a></li>
+          <li><a href={cvFile(lang)} download>{t.downloadCv}</a></li>
+        </ul>
+        <p class="legal"><a href={ROUTES.legal[lang]}>{t.legal}</a></p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/chrome';
+    </script>
+  </body>
+</html>
+
+<style>
+  header.site { position: sticky; top: 0; z-index: 20; background: var(--ground); transition: background-color .35s; }
+  .bar { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.6rem); height: 4.25rem; }
+  .name { font-weight: 780; font-stretch: 118%; letter-spacing: -.02em; font-size: 1.12rem; text-decoration: none; white-space: nowrap; }
+  nav { display: flex; gap: clamp(.9rem, 2.2vw, 2rem); margin-left: auto; }
+  nav a, .lang { text-decoration: none; font-weight: 540; padding: .6rem 0; }
+  nav a:hover, .lang:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .13em; text-underline-offset: .4em; }
+  .tools { display: flex; align-items: center; gap: .35rem; }
+  .lang { min-width: 2.75rem; text-align: center; }
+  .theme { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; background: none; border-radius: 50%; }
+  .theme:hover { background: var(--ground-2); }
+  .theme :global(svg) { width: 1.35rem; height: 1.35rem; transition: rotate .5s cubic-bezier(.3, 1.4, .5, 1); }
+  :global([data-theme='dark']) .theme :global(svg) { rotate: 180deg; }
+  .cv { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem; margin-left: .35rem; border-radius: 3px; background: var(--ink); color: var(--ground); font-weight: 680; text-decoration: none; }
+  .cv:hover { background: var(--blue); color: #fff; }
+  .cv :global(svg) { width: 1rem; height: 1rem; }
+
+  footer.site { background: var(--blue); color: #fff; padding-block: clamp(3.5rem, 9vw, 8rem) 2rem; }
+  :global([data-theme='dark']) footer.site { background: #1a2db4; }
+  footer h2 { font-size: clamp(2.6rem, 8.5vw, 8rem); font-stretch: 125%; font-weight: 850; }
+  .when { font-size: 1.2rem; margin-top: 1.4rem; }
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: clamp(2rem, 5vw, 4rem); font-size: clamp(1.15rem, 3.3vw, 2.6rem); font-weight: 560; letter-spacing: -.02em; }
+  .mail a { overflow-wrap: anywhere; }
+  .mail button { font-size: 1rem; letter-spacing: 0; font-weight: 600; min-height: 2.75rem; padding: 0 1rem; border: 1.5px solid currentColor; border-radius: 3px; background: none; color: #fff; }
+  .mail button:hover { background: #fff; color: #1a33d6; }
+  .ways { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin-top: 1.6rem; font-size: 1.15rem; font-weight: 560; }
+  .ways a, .legal a { display: inline-block; padding: .5rem 0; }
+  footer a:hover { text-decoration-thickness: .16em; }
+  footer :focus-visible { outline-color: #fff; }
+  .legal { margin-top: clamp(3rem, 8vw, 6rem); font-size: .95rem; }
+
+  @media (max-width: 46rem) {
+    .bar { flex-wrap: wrap; height: auto; padding-block: .55rem .2rem; gap: 0; }
+    .name { font-size: 1rem; }
+    .tools { margin-left: auto; gap: 0; }
+    nav { order: 3; width: 100%; margin: 0; gap: 1.6rem; }
+    nav a { padding: .55rem 0 .7rem; }
+    .cv { padding: 0 .8rem; }
+  }
+</style>

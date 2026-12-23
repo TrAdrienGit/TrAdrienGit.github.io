@@ -1,0 +1,46 @@
+---
+import '../styles/tokens.css';
+import '@demos/_kit/kit.css';
+import type { Lang, Project } from '@/bo/project';
+import { demoPath, projectPath, strings } from '@/bll/i18n';
+import Icon from '../components/Icon.astro';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project } = Astro.props;
+const t = strings(lang);
+const name = project.name.replaceAll('_', ' ');
+const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; worker-src 'self' blob:; media-src blob: data:; base-uri 'none'; form-action 'none'";
+---
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`${name}, ${lang === 'fr' ? 'démo' : 'demo'}`}</title>
+    <script is:inline src="/theme.js"></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(projectPath(project.slug, lang), Astro.site)} />
+    <link rel="alternate" hreflang={lang === 'fr' ? 'en' : 'fr'} href={new URL(demoPath(project.slug, lang === 'fr' ? 'en' : 'fr'), Astro.site)} />
+  </head>
+  <body>
+    <header class="demo-bar">
+      <a href={projectPath(project.slug, lang)}><Icon name="arrow" />{t.closeDemo}</a>
+      <h1>{name}</h1>
+    </header>
+    <div id="app" data-slug={project.slug} data-lang={lang}></div>
+    <script>
+      import '../scripts/demo';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1rem; height: 3rem; background: var(--ink); color: var(--ground); flex: none; }
+  .demo-bar a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: inherit; font-weight: 600; text-decoration: none; }
+  .demo-bar a:hover { text-decoration: underline; }
+  .demo-bar svg { width: 1.1rem; rotate: 180deg; }
+  .demo-bar h1 { font-size: 1rem; margin: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .framed .demo-bar { display: none; }
+</style>

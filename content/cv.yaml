@@ -1,0 +1,98 @@
+# Single source of the CV: the web page and both PDF files are made from it.
+# Skills wrapped in ** are the strongest ones.
+title:
+  fr: Architecture et développement logiciel, en alternance
+  en: Software architecture and development, work-study
+summary:
+  fr: >-
+    Formation en conception d'applications et en développement agentique. Je prépare un Bac+5 à l'ENI et recherche une
+    alternance de 2 ans en architecture logicielle, données et IA.
+  en: >-
+    Trained in application design and agentic development. I am preparing a master's level degree at ENI and looking for
+    a 2-year work-study position in software architecture, data and AI.
+experience:
+  - title:
+      fr: Conception et développement d'applications (stage)
+      en: Application design and development (internship)
+    place: Belive (groupe Vusion)
+    city: Amiens
+    period: { fr: Du 31 août au 23 octobre 2026, en: 31 August to 23 October 2026 }
+    details:
+      fr:
+        - "Banc de mesure pour des modèles de vision par ordinateur (grande distribution) : jeux d'images de référence, API de tests, tableau de bord"
+        - Python (Flask, FastAPI), JavaScript, MySQL, Snowflake, Azure Blob Storage
+        - Tests unitaires, documentation et préparation du déploiement
+      en:
+        - "Benchmark for computer vision models used in retail: reference image sets, test API, dashboard"
+        - Python (Flask, FastAPI), JavaScript, MySQL, Snowflake, Azure Blob Storage
+        - Unit tests, documentation and deployment preparation
+  - title:
+      fr: Enseignement indépendant
+      en: Independent tutoring
+    place: Cours particuliers
+    city: Lens
+    period: { fr: De janvier 2022 à mai 2026, en: January 2022 to May 2026 }
+    details:
+      fr: ["Physique, chimie et mathématiques, niveau collège"]
+      en: ["Physics, chemistry and mathematics, middle school level"]
+education:
+  - title:
+      fr: Bac+5 Expert en architecture et développement logiciel (à venir)
+      en: Master's level degree in software architecture and development (upcoming)
+    place: ENI École Informatique
+    period: { fr: "Alternance, 2 ans", en: "Work-study, 2 years" }
+    details: { fr: [Titre RNCP 39765 de niveau 7], en: [French national certification RNCP 39765, level 7] }
+  - title:
+      fr: Formation au développement agentique (Cursor)
+      en: Agentic development training (Cursor)
+    place: Belive (groupe Vusion)
+    city: Amiens
+    period: { fr: "2026", en: "2026" }
+    details:
+      fr:
+        - "Formation interne, puis stage réalisé à 100 % en développement agentique : règles et contexte du projet, code relu et testé, décisions d'architecture assumées"
+      en:
+        - "In-house training, then an internship done entirely with agentic development: project rules and context, reviewed and tested code, owned architecture decisions"
+  - title:
+      fr: Titre professionnel Concepteur développeur d'applications
+      en: Professional certification in application design and development
+    place: ENI École Informatique
+    city: Nantes
+    period: { fr: De mai à novembre 2026, en: May to November 2026 }
+    details: { fr: [Titre RNCP 37873 de niveau 6], en: [French national certification RNCP 37873, level 6] }
+  - title:
+      fr: 3ᵉ année d'école d'ingénieur en informatique
+      en: Third year of engineering school, computer science
+    place: ESIEA
+    city: Laval
+    period: { fr: De septembre 2018 à juillet 2019, en: September 2018 to July 2019 }
+    details:
+      fr: ["Programmation C++, Python et web, bases de données, microcontrôleurs, réseaux. Équivalence Bac+3"]
+      en: ["C++, Python and web programming, databases, microcontrollers, networks. Bachelor's level"]
+  - title:
+      fr: Classe préparatoire Physique-Chimie
+      en: Preparatory classes, physics and chemistry
+    place: Lycée Pierre d'Ailly
+    city: Compiègne
+    period: { fr: De septembre 2015 à juillet 2017, en: September 2015 to July 2017 }
+    details: { fr: [Équivalence Bac+2], en: [Two years of higher education] }
+skills:
+  - name: { fr: Langages, en: Languages }
+    items: ["**Java 17 et 21**", "**Python**", "**JavaScript**", "**C++**", "C#", "**Lua**", PHP 8, Dart, "**SQL**", Transact-SQL, HTML5, CSS3, XML]
+  - name: { fr: Frameworks, en: Frameworks }
+    items: ["**Spring Boot**", Spring Security, "**Angular**", Symfony 7.2, Flask, FastAPI, Express.js, ASP.NET 6, Flutter, Bootstrap, jQuery, Alpine.js, Chart.js]
+  - name: { fr: Bases de données, en: Databases }
+    items: ["**MySQL**", SQL Server, MongoDB, Snowflake, Hibernate, Doctrine]
+  - name: { fr: IA et données, en: AI and data }
+    items: ["**Cursor**", "**Claude Code**", scikit-learn, NumPy, pandas, matplotlib, seaborn]
+  - name: { fr: Déploiement et tests, en: Deployment and tests }
+    items: ["**Docker**", GitHub Actions, Gunicorn, unittest, pytest]
+  - name: { fr: Méthodes, en: Methods }
+    items: [Modélisation des données, Agile (Scrum), UML]
+languages:
+  - { fr: "Anglais : bon niveau, lu et écrit (documentation technique)", en: "English: good level, reading and writing (technical documentation)" }
+interests:
+  - { fr: "Organisation d'événements (ligue de jeu vidéo en ligne)", en: "Event organisation (online video game league)" }
+  - { fr: Développement de mods en Java, en: Java mod development }
+  - { fr: Dessin, en: Drawing }
+  - { fr: Mathématiques, en: Mathematics }

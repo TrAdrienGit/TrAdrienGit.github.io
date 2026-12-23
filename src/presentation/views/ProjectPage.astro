@@ -1,0 +1,135 @@
+---
+import type { Lang, Project } from '@/bo/project';
+import { demoPath, DOMAIN_LABELS, projectPath, ROUTES, strings } from '@/bll/i18n';
+import { slugify, PARAMS } from '@/bll/project-filter';
+import { period } from '@/bll/period';
+import { listProjects } from '@/dal/content';
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Picture from '../components/Picture.astro';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const t = strings(lang);
+const all = await listProjects();
+const next = all[(all.findIndex((q) => q.slug === p.slug) + 1) % all.length];
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const text = p.text[lang];
+const original = p.demo.kind === 'original';
+const demo = original ? p.demo.path! : demoPath(p.slug, lang);
+const sandbox = `allow-scripts allow-downloads allow-forms allow-modals${original ? ' allow-same-origin' : ''}`;
+const filter = (facet: 'language' | 'framework', label: string) => `${ROUTES.projects[lang]}?${PARAMS[lang][facet]}=${slugify(label)}`;
+const name = p.name.replaceAll('_', ' ');
+---
+<Page lang={lang} current="projects" title={`${name} | Adrien Tronchon`} description={text.short} other={projectPath(p.slug, other)} image={p.cover?.still ?? p.cover?.file}>
+  <article style={`--field:${p.field.ground};--on-field:${p.field.ink}`}>
+    <header class="band">
+      <div class="wrap">
+        <h1>{name}</h1>
+        <div class="lead">
+          <p>{text.short}</p>
+          <p class="where">
+            {p.linked && <a href={`https://github.com/${p.repository}`} rel="noopener" target="_blank">{t.sourceCode}</a>}
+            {!p.linked && <span>{p.origin === 'internship' ? t.internship : p.visibility === 'private' ? `${t.privateRepo}. ${t.noSourceLink}` : t.noSourceLink}</span>}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section class="demo wrap" aria-label={t.tryDemo}>
+      <div class="frame" data-src={demo} data-sandbox={sandbox} data-title={`${t.tryDemo} : ${name}`}>
+        {p.cover && <Picture media={p.cover} lang={lang} eager name={`cover-${p.slug}`} />}
+        <a class="button start" href={demo}><Icon name="play" />{t.startDemo}</a>
+      </div>
+      <p class="note"><span>{p.origin === 'internship' ? t.internshipNote : original ? t.demoOriginal : t.demoRebuilt}</span><a class="link" href={demo}>{t.openLarge}</a></p>
+    </section>
+
+    <div class="wrap story">
+      <dl>
+        <div><dt>{t.period}</dt><dd>{period(p.from, p.to, lang)}</dd></div>
+        <div><dt>{t.facet.language}</dt><dd>{p.languages.map((l) => <a href={filter('language', l)}>{l}</a>)}</dd></div>
+        {p.frameworks.length > 0 && <div><dt>{t.facet.framework}</dt><dd>{p.frameworks.map((l) => <a href={filter('framework', l)}>{l}</a>)}</dd></div>}
+        <div><dt>{t.facet.domain}</dt><dd>{p.domains.map((d) => <span>{DOMAIN_LABELS[lang][d]}</span>)}</dd></div>
+      </dl>
+      <div class="body" set:html={text.body} />
+    </div>
+
+    {p.media.length > 0 && (
+      <section class="wrap pictures">
+        <h2>{t.inPictures}</h2>
+        <div>{p.media.map((m) => <figure style={`--ratio:${m.width / m.height}`}><Picture media={m} lang={lang} /><figcaption>{m.alt[lang]}</figcaption></figure>)}</div>
+      </section>
+    )}
+    {p.fanProject && <p class="wrap fan quiet">{t.fanProject}</p>}
+  </article>
+
+  {next.slug !== p.slug && (
+    <a class="next" href={projectPath(next.slug, lang)} style={`--field:${next.field.ground};--on-field:${next.field.ink}`}>
+      <span class="wrap"><span>{t.next}</span><strong>{next.name.replaceAll('_', ' ')}</strong><Icon name="arrow" /></span>
+    </a>
+  )}
+</Page>
+
+<script>
+  import '../scripts/project';
+</script>
+
+<style>
+  .band { background: var(--field); color: var(--on-field); padding-block: clamp(2rem, 5vw, 4.5rem) clamp(7rem, 15vw, 15rem); }
+  h1 { font-size: clamp(2.5rem, 8.2vw, 8.5rem); font-weight: 850; font-stretch: 122%; line-height: .95; overflow-wrap: anywhere; }
+  .lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; margin-top: clamp(1.2rem, 2.5vw, 2.2rem); align-items: end; }
+  .lead p:first-child { font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.42; max-width: 44rem; }
+  .where { text-align: right; font-weight: 600; }
+  .where a { display: inline-block; padding: .4rem 0; }
+  .band :focus-visible { outline-color: var(--on-field); }
+
+  .demo { margin-top: clamp(-13rem, -13vw, -5.5rem); }
+  .frame { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--ground-2); aspect-ratio: 16/10; max-height: calc(100svh - 6.5rem); min-height: 20rem; width: 100%; display: grid; box-shadow: 0 1.5rem 4rem -1.5rem rgb(0 0 0 / .35); }
+  .frame :global(img) { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .start { place-self: center; position: relative; font-size: 1.15rem; min-height: 3.6rem; padding-inline: 1.7rem; background: #0f1013; color: #fff; }
+  .start:hover { background: var(--blue); }
+  .frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--ground); }
+  .note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; padding-top: .9rem; color: var(--ink-2); }
+  .note a { color: var(--ink); }
+
+  .story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); padding-block: clamp(3.5rem, 7vw, 7rem); }
+  dl { align-self: start; display: grid; gap: 1.3rem; position: sticky; top: 6.5rem; }
+  dt { color: var(--ink-2); }
+  dd { font-weight: 620; }
+  dd > *:not(:last-child)::after { content: ', '; }
+  dd a { text-decoration: none; }
+  dd a:hover { text-decoration: underline; }
+  .body { max-width: 46rem; font-size: 1.125rem; line-height: 1.62; }
+  .body :global(h2) { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin: 2.4em 0 .6em; }
+  .body :global(h2:first-child) { margin-top: 0; }
+  .body :global(h3) { margin: 1.8em 0 .4em; }
+  .body :global(p + p), .body :global(ul), .body :global(ol), .body :global(pre), .body :global(table) { margin-top: 1em; }
+  .body :global(ul), .body :global(ol) { padding-left: 1.2em; list-style: disc; }
+  .body :global(ol) { list-style: decimal; }
+  .body :global(li + li) { margin-top: .45em; }
+  .body :global(pre) { font: .92rem/1.6 var(--mono); background: var(--ground-2) !important; padding: 1.1rem 1.3rem; border-radius: var(--radius); overflow-x: auto; }
+  .body :global(table) { border-collapse: collapse; width: 100%; font-size: 1rem; }
+  .body :global(th), .body :global(td) { text-align: left; padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+  .pictures { padding-bottom: clamp(3rem, 7vw, 7rem); }
+  .pictures > div { display: flex; flex-wrap: wrap; gap: 1.6rem clamp(.8rem, 1.5vw, 1.5rem); margin-top: 1.8rem; }
+  .pictures figure { flex: var(--ratio) 1 calc(var(--ratio) * 17rem); }
+  .pictures :global(img) { width: 100%; border-radius: var(--radius); }
+  figcaption { color: var(--ink-2); padding-top: .55rem; font-size: 1rem; }
+  .fan { padding-bottom: 3rem; }
+
+  .next { display: block; background: var(--field); color: var(--on-field); text-decoration: none; }
+  .next > span { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .3rem 2rem; padding-block: clamp(2.2rem, 5vw, 4.5rem); }
+  .next span span { grid-column: 1/-1; font-size: 1.1rem; }
+  .next strong { font-size: clamp(2rem, 6.4vw, 6.2rem); font-weight: 820; font-stretch: 120%; letter-spacing: -.035em; line-height: 1; overflow-wrap: anywhere; }
+  .next :global(svg) { width: clamp(2rem, 6vw, 5.5rem); transition: translate .3s cubic-bezier(.2, .8, .3, 1); }
+  .next:hover :global(svg) { translate: .6rem 0; }
+  .next:focus-visible { outline-offset: -8px; outline-color: var(--on-field); }
+
+  @media (max-width: 60rem) {
+    .lead, .story { grid-template-columns: minmax(0, 1fr); }
+    .where { text-align: left; }
+    dl { position: static; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+  }
+  @media (max-width: 46rem) { .frame { aspect-ratio: 4/3; min-height: 0; } }
+</style>

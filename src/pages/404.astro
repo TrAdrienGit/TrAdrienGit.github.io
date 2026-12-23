@@ -1,0 +1,17 @@
+---
+import { ROUTES, strings } from '@/bll/i18n';
+import Page from '@/presentation/layouts/Page.astro';
+const [fr, en] = [strings('fr'), strings('en')];
+---
+<Page lang="fr" title={fr.notFound} description={fr.notFoundText} other={ROUTES.home.en}>
+  <div class="wrap lost">
+    <h1>{fr.notFound}</h1>
+    <p>{fr.notFoundText} <span lang="en">{en.notFoundText}</span></p>
+    <p><a class="button" href={ROUTES.home.fr}>{fr.backHome}</a> <a class="link" lang="en" href={ROUTES.home.en}>{en.backHome}</a></p>
+  </div>
+</Page>
+<style>
+  .lost { min-height: 62svh; display: grid; align-content: center; gap: 1.5rem; padding-block: 4rem; }
+  h1 { font-size: clamp(2.8rem, 9vw, 9rem); font-weight: 850; font-stretch: 122%; }
+  .lost p { font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: center; }
+</style>

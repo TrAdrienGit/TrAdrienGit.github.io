@@ -1,0 +1,229 @@
+---
+import type { Lang, Project } from '@/bo/project';
+import { cvFile, projectPath, ROUTES, strings } from '@/bll/i18n';
+import { listProjects, readCv, readProfile } from '@/dal/content';
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Picture from '../components/Picture.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings(lang);
+const profile = readProfile();
+const cv = readCv();
+const projects = await listProjects();
+const find = (slug: string) => projects.find((p) => p.slug === slug);
+const path = (p: Project) => projectPath(p.slug, lang);
+
+const lead = find('level-up');
+const system = ['phantasmon-client', 'phantasmon-backend', 'phantasmon-events'].map(find).filter((p): p is Project => !!p);
+const show = find('battle-showtime');
+const pair = ['ui-designer', 'server-monitor'].map(find).filter((p): p is Project => !!p);
+const staged = new Set([lead, show, ...system, ...pair].map((p) => p?.slug));
+const rest = projects.filter((p) => !staged.has(p.slug));
+const systemText = {
+  fr: { title: 'Phantasmon', text: "Un mod Minecraft, un serveur et un module d'événements qui forment un seul système : créatures sur mesure, échanges, combats et tournois en temps réel." },
+  en: { title: 'Phantasmon', text: 'A Minecraft mod, a server and an events module that form one system: custom creatures, trades, battles and tournaments in real time.' },
+}[lang];
+const also = lang === 'fr' ? 'Et aussi' : 'And also';
+const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.ink}`;
+---
+<Page lang={lang} title={`${profile.name}, ${profile.role[lang].toLowerCase()}`} description={`${profile.pitch[lang]} ${profile.availability[lang]}.`} other={ROUTES.home[lang === 'fr' ? 'en' : 'fr']}>
+  <section class="opening">
+    <div class="stage" data-name={profile.name}>
+      <canvas role="img" aria-label={t.clothAlt}></canvas>
+      <p class="fallback" aria-hidden="true">{profile.name}</p>
+      <p class="hint" aria-hidden="true">{t.clothHint}</p>
+    </div>
+    <div class="wrap intro">
+      <h1><span class="sr">{profile.name}, </span>{profile.role[lang]}</h1>
+      <div>
+        <p class="pitch">{profile.pitch[lang]} <strong>{profile.availability[lang]}</strong>, {profile.places[lang]}.</p>
+        <p class="go">
+          <a class="button" href={cvFile(lang)} download>{t.downloadCv}<Icon name="download" /></a>
+          <a class="link" href={ROUTES.projects[lang]}>{t.seeProjects}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {lead && (
+    <section class="scene lead" style={colors(lead)}>
+      <div class="wrap">
+        <div class="words">
+          <h2><a href={path(lead)}>{lead.name}</a></h2>
+          <p>{lead.text[lang].short}</p>
+          <p class="tech">{[...lead.languages, ...lead.frameworks].slice(0, 5).join(', ')}</p>
+          <a class="button" href={path(lead)}>{t.tryDemo}<Icon name="arrow" /></a>
+        </div>
+        {lead.cover && <a class="shot" href={path(lead)} tabindex="-1" aria-hidden="true"><Picture media={lead.cover} lang={lang} name={`cover-${lead.slug}`} decorative /></a>}
+      </div>
+    </section>
+  )}
+
+  {system.length > 0 && (
+    <section class="scene system" style={colors(system[0])}>
+      <div class="wrap">
+        <div class="head"><h2>{systemText.title}</h2><p>{systemText.text}</p></div>
+        <ul>
+          {system.map((p) => (
+            <li>
+              <a href={path(p)}>
+                {p.cover && <Picture media={p.cover} lang={lang} name={`cover-${p.slug}`} decorative />}
+                <h3>{p.name.replace('Phantasmon-', '')}</h3>
+                <p>{p.text[lang].tagline}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {show && (
+    <section class="scene show" style={colors(show)}>
+      {show.cover && <Picture media={show.cover} lang={lang} name={`cover-${show.slug}`} decorative />}
+      <div class="wrap">
+        <h2><a href={path(show)}>{show.name}</a></h2>
+        <p>{show.text[lang].short}</p>
+        <a class="button" href={path(show)}>{t.tryDemo}<Icon name="arrow" /></a>
+      </div>
+    </section>
+  )}
+
+  {pair.length > 0 && (
+    <div class="pair">
+      {pair.map((p) => (
+        <section class="scene half" style={colors(p)}>
+          <div>
+            <h2><a href={path(p)}>{p.name}</a></h2>
+            <p>{p.text[lang].short}</p>
+            <a class="link" href={path(p)}>{t.tryDemo}</a>
+          </div>
+          {p.cover && <a class="shot" href={path(p)} tabindex="-1" aria-hidden="true"><Picture media={p.cover} lang={lang} name={`cover-${p.slug}`} decorative /></a>}
+        </section>
+      ))}
+    </div>
+  )}
+
+  {rest.length > 0 && (
+    <section class="also wrap">
+      <h2>{also}</h2>
+      <ul>
+        {rest.map((p) => (
+          <li><a href={path(p)} data-cover={p.cover?.still ?? p.cover?.file} style={colors(p)}>{p.name.replaceAll('_', ' ')}</a></li>
+        ))}
+      </ul>
+      <a class="button" href={ROUTES.projects[lang]}>{t.allProjects}<Icon name="arrow" /></a>
+      <img class="peek" alt="" width="1600" height="1000" hidden />
+    </section>
+  )}
+
+  <section class="path">
+    <div class="wrap">
+      <h2>{t.nav.resume}</h2>
+      <ol>
+        {[...cv.experience, ...cv.education.slice(0, 3)].map((e) => (
+          <li>
+            <span class="quiet">{e.period[lang]}</span>
+            <div><h3>{e.title[lang]}</h3><p>{e.place}{e.city && `, ${e.city}`}</p></div>
+          </li>
+        ))}
+      </ol>
+      <a class="link" href={ROUTES.resume[lang]}>{lang === 'fr' ? 'Lire le parcours complet' : 'Read the full resume'}</a>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import '../scripts/home';
+</script>
+
+<style>
+  .opening { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 4.25rem); }
+  .stage { position: relative; min-height: 20rem; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .stage[data-ready] canvas { opacity: 1; }
+  canvas[data-state='over'] { cursor: grab; }
+  canvas[data-state='grabbing'] { cursor: grabbing; }
+  .fallback { position: absolute; inset: 8% var(--gutter) 10%; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 850; font-stretch: 125%; font-size: clamp(2.4rem, 11vw, 11rem); line-height: .95; text-transform: uppercase; text-align: center; letter-spacing: -.03em; transition: opacity .4s; }
+  .stage[data-webgl] .fallback { opacity: 0; }
+  .hint { position: absolute; right: var(--gutter); bottom: .4rem; color: var(--ink-2); font-size: .95rem; transition: opacity .4s; pointer-events: none; }
+  .stage:not([data-ready]) .hint, .stage[data-touched] .hint { opacity: 0; }
+  .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: .6rem clamp(1.6rem, 4vh, 3.2rem); width: 100%; }
+  h1 { font-size: clamp(2.3rem, 5.1vw, 5.2rem); }
+  .pitch { font-size: 1.15rem; max-width: 34rem; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 1.4rem; }
+
+  .scene { background: var(--field); color: var(--on-field); overflow: clip; }
+  .scene h2 a { text-decoration: none; }
+  .scene h2 a:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+  .scene .button { background: var(--on-field); color: var(--field); }
+  .scene .button:hover { background: color-mix(in oklab, var(--on-field) 82%, var(--field)); }
+  .scene :focus-visible { outline-color: var(--on-field); }
+  .scene img { border-radius: var(--radius); }
+  .shot { display: block; }
+
+  .lead .wrap { display: grid; grid-template-columns: minmax(17rem, 4fr) 8fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3.5rem, 8vw, 8rem); max-width: none; padding-right: 0; }
+  .lead h2 { font-size: clamp(2.8rem, 6.5vw, 6.6rem); }
+  .lead .words > * + * { margin-top: 1.3rem; }
+  .lead .words p { max-width: 32rem; font-size: 1.12rem; }
+  .lead .tech { font-weight: 640; }
+  .lead img { width: 100%; border-radius: var(--radius) 0 0 var(--radius); }
+
+  .system .wrap { padding-block: clamp(3.5rem, 8vw, 8rem); }
+  .system .head { display: grid; grid-template-columns: 7fr 5fr; gap: 1rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  .system h2 { font-size: clamp(2.8rem, 9.5vw, 10rem); font-stretch: 125%; }
+  .system .head p { font-size: 1.12rem; max-width: 34rem; }
+  .system ul { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); margin-top: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+  .system li a { display: block; text-decoration: none; }
+  .system li img { aspect-ratio: 16/10; object-fit: cover; object-position: top left; width: 100%; }
+  .system li:not(:first-child) img { aspect-ratio: 4/5; }
+  .system h3 { margin-top: 1rem; font-size: clamp(1.4rem, 2.2vw, 2.1rem); }
+  .system li a:hover h3 { text-decoration: underline; }
+  .system li p { margin-top: .3rem; max-width: 30rem; min-height: 3.1em; }
+
+  .show { position: relative; display: grid; min-height: min(92svh, 60rem); align-items: end; }
+  .show :global(picture) { position: absolute; inset: 0; }
+  .show :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .show .wrap { position: relative; width: 100%; max-width: none; padding-block: 11rem clamp(2rem, 5vw, 4rem); background: linear-gradient(to top, var(--field) 12%, transparent); }
+  .show h2 { font-size: clamp(2.5rem, 7.2vw, 7.5rem); max-width: 12ch; }
+  .show p { max-width: 38rem; font-size: 1.12rem; margin-block: 1.1rem 1.5rem; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .half { display: grid; grid-template-rows: 1fr auto; gap: 2.4rem; padding: clamp(2.5rem, 6vw, 6rem) var(--gutter) 0; }
+  .half p { margin-block: 1rem; max-width: 32rem; }
+  .half img { width: 100%; aspect-ratio: 5/4; object-fit: cover; object-position: top left; border-radius: var(--radius) var(--radius) 0 0; }
+
+  .also { position: relative; padding-block: clamp(4rem, 10vw, 9rem); }
+  .also h2 { font-size: 1.25rem; letter-spacing: -.01em; }
+  .also ul { display: flex; flex-wrap: wrap; gap: .1em .55em; margin: 1.2rem 0 2.4rem; font-size: clamp(1.7rem, 5vw, 4.7rem); font-weight: 760; font-stretch: 116%; letter-spacing: -.035em; line-height: 1.1; }
+  .also li a { text-decoration: none; overflow-wrap: anywhere; transition: opacity .15s; }
+  .also ul:hover a:not(:hover) { opacity: .28; }
+  .also li a:hover { color: var(--accent-text); }
+  .peek { position: fixed; left: 0; top: 0; z-index: 5; width: min(27rem, 36vw); border-radius: var(--radius); pointer-events: none; }
+
+  .path { background: var(--ground-2); }
+  .path .wrap { padding-block: clamp(4rem, 9vw, 8rem); display: grid; grid-template-columns: 5fr 7fr; gap: 2rem clamp(2rem, 6vw, 6rem); }
+  .path ol { grid-column: 2; }
+  .path h2 { grid-row: span 2; }
+  .path li { display: grid; grid-template-columns: 11rem 1fr; gap: .3rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .path li:first-child { border: 0; padding-top: .3rem; }
+  .path .link { grid-column: 2; justify-self: start; }
+
+  @media (max-width: 60rem) {
+    .intro, .lead .wrap, .system .head, .path .wrap { grid-template-columns: minmax(0, 1fr); }
+    .path ol, .path .link { grid-column: 1; }
+    .path h2 { grid-row: auto; }
+    .system ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .system li:first-child { grid-column: 1 / -1; }
+    .pair { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 46rem) {
+    .stage { min-height: 56svh; }
+    .hint { display: none; }
+    .path li { grid-template-columns: minmax(0, 1fr); }
+    .system li p { min-height: 0; font-size: .98rem; }
+    .show { min-height: 82svh; }
+  }
+</style>

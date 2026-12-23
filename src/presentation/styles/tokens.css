@@ -1,0 +1,41 @@
+/* Shared by the site and by the demos. */
+@font-face {
+  font-family: 'Archivo Variable';
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ground: #ffffff;
+  --ground-2: #f3f3f2;
+  --ink: #0f1013;
+  --ink-2: #56585f;
+  --line: #d9d9d8;
+  --blue: #1a33d6;
+  --blue-hover: #1226a8;
+  --on-blue: #ffffff;
+  --accent-text: #1a33d6;
+  --good: #11743b;
+  --bad: #c02626;
+  --font: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --radius: 6px;
+  --gutter: clamp(1.1rem, 4vw, 4rem);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0b0c0f;
+  --ground-2: #15161b;
+  --ink: #f2f2f0;
+  --ink-2: #a5a7ae;
+  --line: #2b2d34;
+  --blue: #2f49f0;
+  --blue-hover: #4a61ff;
+  --accent-text: #93a4ff;
+  --good: #5fd08f;
+  --bad: #ff8a80;
+}

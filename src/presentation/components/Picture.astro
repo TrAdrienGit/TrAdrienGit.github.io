@@ -1,0 +1,12 @@
+---
+import type { Lang, Media } from '@/bo/project';
+interface Props { media: Media; lang: Lang; eager?: boolean; sizes?: string; name?: string; decorative?: boolean }
+const { media, lang, eager = false, name, decorative = false } = Astro.props;
+---
+<picture>
+  {media.still && <source srcset={media.still} media="(prefers-reduced-motion: reduce)" />}
+  <img
+    src={media.file} width={media.width} height={media.height} alt={decorative ? '' : media.alt[lang]}
+    loading={eager ? 'eager' : 'lazy'} decoding="async" style={name && `view-transition-name:${name}`}
+  />
+</picture>

@@ -1,0 +1,10 @@
+---
+import type { Project } from '@/bo/project';
+import { listProjects } from '@/dal/content';
+import Demo from '@/presentation/layouts/Demo.astro';
+
+export const getStaticPaths = async () =>
+  (await listProjects()).filter((p) => p.demo.kind === 'rebuilt').map((project) => ({ params: { slug: project.slug }, props: { project } }));
+const { project } = Astro.props as { project: Project };
+---
+<Demo lang="en" project={project} />

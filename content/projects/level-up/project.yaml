@@ -1,0 +1,20 @@
+name: Level.Up
+repository: TrAdrienGit/Level.Up
+visibility: public
+linked: true
+rank: featured
+order: 1
+from: 2020-07
+to: 2023-07
+languages: [PHP, JavaScript, SQL]
+frameworks: [MySQL, jQuery, Google Charts, API Riot Games]
+domains: [front-end, back-end, data]
+demo: { kind: rebuilt }
+field: { ground: "#f4b400", ink: "#15110a" }
+fanProject: true
+syncedCommit: ab1ba12d6e6a2a06a06ccf7ee84c1e4dc23530fe
+cover:
+  file: cover.webp
+  alt:
+    fr: Tableau de bord Level.Up, avec les moyennes du joueur, la courbe des sbires par minute et la liste des parties
+    en: Level.Up dashboard, with the player's averages, the minions per minute curve and the list of games

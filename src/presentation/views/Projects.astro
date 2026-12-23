@@ -1,0 +1,126 @@
+---
+import type { Lang } from '@/bo/project';
+import { DOMAIN_LABELS, projectPath, ROUTES, strings } from '@/bll/i18n';
+import { facetValues, slugify, toIndexEntry, type Facet } from '@/bll/project-filter';
+import { years } from '@/bll/period';
+import { listProjects } from '@/dal/content';
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import Picture from '../components/Picture.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings(lang);
+const projects = await listProjects();
+const labels = DOMAIN_LABELS[lang];
+const index = projects.map((p) => toIndexEntry(p, lang, labels));
+const facets: { facet: Facet; values: { label: string; value: string; count: number }[]; shown: number }[] = [
+  { facet: 'domain', values: facetValues(projects, 'domain').map((v) => ({ ...v, label: labels[v.label as keyof typeof labels] })), shown: 9 },
+  { facet: 'language', values: facetValues(projects, 'language'), shown: 7 },
+  { facet: 'framework', values: facetValues(projects, 'framework'), shown: 7 },
+];
+---
+<Page lang={lang} current="projects" title={`${t.nav.projects} | Adrien Tronchon`} description={t.allProjectsIntro} other={ROUTES.projects[lang === 'fr' ? 'en' : 'fr']}>
+  <div class="wrap top">
+    <h1>{t.nav.projects}</h1>
+    <p>{t.allProjectsIntro}</p>
+  </div>
+
+  <form class="filters wrap" role="search" data-lang={lang}>
+    <label class="search">
+      <Icon name="search" /><span class="sr">{t.search}</span>
+      <input type="search" name="q" placeholder={t.searchPlaceholder} autocomplete="off" spellcheck="false" maxlength="80" />
+    </label>
+    {facets.map(({ facet, values, shown }) => (
+      <fieldset data-facet={facet}>
+        <legend>{t.facet[facet]}</legend>
+        <div class="choices">
+          {values.map((v, i) => (
+            <button type="button" value={v.value} aria-pressed="false" hidden={i >= shown} data-extra={i >= shown ? '' : undefined}>{v.label}<span>{v.count}</span></button>
+          ))}
+          {values.length > shown && <button type="button" class="more">{t.moreFilters}</button>}
+        </div>
+      </fieldset>
+    ))}
+    <p class="state"><output aria-live="polite">{t.results(projects.length)}</output><button type="reset" hidden>{t.reset}</button></p>
+  </form>
+
+  <div class="wrap board">
+    <ul class="list">
+      {projects.map((p) => (
+        <li data-slug={slugify(p.slug)} style={`--field:${p.field.ground};--on-field:${p.field.ink}`}>
+          <a href={projectPath(p.slug, lang)}>
+            {p.cover && <Picture media={p.cover} lang={lang} decorative />}
+            <span class="title">{p.name.replaceAll('_', ' ')}</span>
+            <span class="line">{p.text[lang].tagline}</span>
+            <span class="facts">{p.languages.slice(0, 3).join(', ')}<span>{years(p.from, p.to)}</span></span>
+          </a>
+        </li>
+      ))}
+      <li class="none" hidden>{t.noResult}</li>
+    </ul>
+    <div class="preview" aria-hidden="true"><img alt="" width="1600" height="1000" /></div>
+  </div>
+  <script type="application/json" id="index" is:inline set:html={JSON.stringify({ entries: index, one: t.results(1), many: t.results(2), zero: t.results(0) }).replace(/</g, '\\u003c')} />
+</Page>
+
+<script>
+  import '../scripts/projects';
+</script>
+
+<style>
+  .top { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: .6rem 3rem; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); }
+  h1 { font-size: clamp(3.2rem, 12vw, 12rem); font-weight: 850; font-stretch: 125%; line-height: .9; margin-left: -.04em; }
+  .top p { font-size: 1.15rem; padding-bottom: .5em; }
+
+  .filters { display: grid; gap: .55rem; }
+  .search { display: flex; align-items: center; gap: .9rem; border-bottom: 2px solid var(--ink); font-size: clamp(1.25rem, 2.4vw, 1.9rem); margin-bottom: .8rem; }
+  .search :global(svg) { width: 1.1em; height: 1.1em; flex: none; }
+  .search input { flex: 1; border: 0; background: none; padding: .7rem 0; font-weight: 560; letter-spacing: -.015em; outline: 0; }
+  .search input::placeholder { color: var(--ink-2); opacity: 1; }
+  .search:focus-within { border-color: var(--accent-text); }
+  fieldset { display: grid; grid-template-columns: 12rem 1fr; border: 0; margin: 0; padding: 0; align-items: baseline; }
+  legend { float: left; padding: 0; color: var(--ink-2); }
+  .choices { display: flex; flex-wrap: wrap; gap: .1rem .3rem; }
+  .choices button { min-height: 2.5rem; padding: .3rem .7rem; border: 0; background: none; border-radius: 3px; font-weight: 580; }
+  .choices button:not(.more):hover { background: var(--ground-2); }
+  .choices button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
+  .choices button:disabled { color: var(--ink-2); opacity: .55; cursor: default; background: none; }
+  .choices span { margin-left: .4em; font-size: .8em; font-weight: 460; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .choices [aria-pressed='true'] span { color: inherit; }
+  .more, .state button { text-decoration: underline; text-underline-offset: .2em; }
+  .state { display: flex; gap: 1.2rem; align-items: center; min-height: 2.75rem; margin-top: .8rem; font-weight: 640; }
+  .state button { border: 0; background: none; font-weight: 560; padding: .5rem 0; }
+
+  .board { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 4vw, 4.5rem); padding-bottom: clamp(4rem, 10vw, 9rem); }
+  .list li { border-top: 1px solid var(--line); }
+  .list li:last-of-type { border-bottom: 1px solid var(--line); }
+  .list a { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1.5rem; padding: 1.25rem 0 1.3rem; text-decoration: none; }
+  .title { grid-column: 1 / -1; font-size: clamp(1.7rem, 3.3vw, 3.1rem); font-weight: 760; font-stretch: 116%; letter-spacing: -.032em; line-height: 1.06; overflow-wrap: anywhere; transition: translate .25s cubic-bezier(.2, .8, .3, 1); }
+  .line { color: var(--ink-2); }
+  .facts { color: var(--ink-2); text-align: right; white-space: nowrap; }
+  .facts span { display: inline-block; min-width: 6.2rem; font-variant-numeric: tabular-nums; }
+  .list :global(picture) { display: none; }
+  .none { padding: 2rem 0; font-size: 1.2rem; }
+  .preview { position: sticky; top: 6rem; align-self: start; background: var(--field, var(--ground-2)); border-radius: var(--radius); aspect-ratio: 4/5; max-height: calc(100svh - 8rem); width: 100%; display: grid; align-items: center; overflow: hidden; transition: background-color .3s; }
+  .preview img { width: calc(100% - 2rem); margin-left: 2rem; border-radius: var(--radius) 0 0 var(--radius); max-width: none; }
+  .preview img:not([src]) { visibility: hidden; }
+
+  @media (hover: hover) and (min-width: 60.01rem) {
+    .list a:hover .title, .list a:focus-visible .title { color: var(--accent-text); translate: .3em 0; }
+  }
+  @media (max-width: 60rem) {
+    .top, .board { grid-template-columns: minmax(0, 1fr); }
+    .preview { display: none; }
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.4rem 1.5rem; }
+    .list li, .list li:last-of-type { border: 0; }
+    .list a { padding: 0; grid-template-columns: minmax(0, 1fr); }
+    .list :global(picture) { display: block; grid-column: 1/-1; background: var(--field); border-radius: var(--radius); padding: 1.2rem 0 0 1.2rem; overflow: hidden; margin-bottom: .7rem; }
+    .list :global(img) { border-radius: var(--radius) 0 0 0; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top left; }
+    .facts { text-align: left; }
+    .facts span { margin-left: .8rem; }
+    fieldset { grid-template-columns: minmax(0, 1fr); }
+    .choices { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: calc(var(--gutter) - .7rem); scrollbar-width: none; }
+    .choices button { white-space: nowrap; min-height: 2.75rem; }
+  }
+</style>

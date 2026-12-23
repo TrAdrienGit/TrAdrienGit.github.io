@@ -1,0 +1,24 @@
+# Contact details and availability, shown on every page and on the CV.
+name: Adrien Tronchon
+role:
+  fr: Architecture logicielle, données et IA
+  en: Software architecture, data and AI
+pitch:
+  fr: >-
+    Je conçois et développe des applications, du serveur à l'interface. Je prépare un Bac+5 à l'ENI et je cherche une
+    alternance de 2 ans.
+  en: >-
+    I design and build applications, from the server to the interface. I am preparing a master's level degree at ENI and
+    looking for a 2-year work-study position.
+availability:
+  fr: Disponible immédiatement
+  en: Available now
+places:
+  fr: Amiens, Compiègne ou à distance
+  en: Amiens, Compiègne or remote
+email: adrien.tronchon@gmail.com
+phone:
+  display: 06 09 31 43 94
+  href: "+33609314394"
+linkedin: https://www.linkedin.com/in/adrien-tronchon-53811b227/
+github: https://github.com/TrAdrienGit
