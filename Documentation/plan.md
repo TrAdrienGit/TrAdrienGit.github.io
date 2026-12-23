@@ -1,7 +1,8 @@
 # Plan du portfolio
 
-État : validé le 2026-12-23. Paliers 1 à 6 codés et testés automatiquement, à valider en visitant le site en local ; la
-mise en ligne (palier 7) attend un ordre explicite.
+État : validé le 2026-12-23. Paliers 1 à 6 codés et testés automatiquement. Lancement des démos validé en local dans
+Firefox le 2026-12-23 ; textes, CV et contenu de chaque démo encore à valider. La mise en ligne (palier 7) attend un
+ordre explicite.
 
 ## But
 
