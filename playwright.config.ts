@@ -1,5 +1,4 @@
 import { defineConfig } from '@playwright/test';
-// @ts-expect-error plain JavaScript, shared with the tools
 import { args, channel } from './tools/browser.mjs';
 
 /** Runs on the built site: npm run build:site first. */
