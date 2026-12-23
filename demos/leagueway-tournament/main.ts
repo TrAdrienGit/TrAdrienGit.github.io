@@ -18,7 +18,7 @@ const TEXT = {
   en: {
     first: 'Winter Cup', second: 'Friday League', list: 'Tournaments in memory', create: 'Create', newName: 'New tournament',
     state: 'State of the tournament', states: { CREATED: 'Created', REGISTRATION_OPEN: 'Registration open', REGISTRATION_CLOSED: 'Registration closed', IN_PROGRESS: 'In progress', FINISHED: 'Finished', CANCELLED: 'Cancelled' },
-    players: (n: number) => `${n} player${n === 1 ? '' : 's'} registered`, empty: 'No player yet.', playerName: 'Player name', join: 'Register', again: 'Register again', againLabel: (n: string) => `Register ${n} again`,
+    players: (n: number) => `${n} player${n === 1 ? '' : 's'} registered`, empty: 'No player yet.', playerName: 'Player name', join: 'Register', again: 'Register again', againLabel: (n: string) => `Register again: ${n}`,
     accepts: 'The service accepts a registration.', refuses: 'The service refuses every registration in this state.',
     calls: 'Calls to the service', clear: 'Clear', ok: 'accepted', tests: 'Replay the two tests', passed: 'passed', failed: 'failed',
     scope: 'The mod stops here: no bracket, matches or scores yet.',

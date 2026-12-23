@@ -430,7 +430,7 @@ export default function mount({ root, lang, reducedMotion }: DemoContext) {
   }
 
   function table(title: string, columns: string[], rows: { id: string; cells: (string | number | null)[] }[]) {
-    return h('div', { class: 'pb-table' }, h('h4', null, h('code', null, title)),
+    return h('div', { class: 'pb-table', tabindex: 0, role: 'group', 'aria-label': title }, h('h4', null, h('code', null, title)),
       h('table', null,
         h('thead', null, h('tr', null, columns.map((c) => h('th', { scope: 'col' }, c)))),
         h('tbody', null, rows.map((r) => h('tr', { class: lastRows.has(r.id) ? 'hit' : '' }, r.cells.map((c) => h('td', null, c === null ? h('span', { class: 'null' }, 'null') : String(c))))),

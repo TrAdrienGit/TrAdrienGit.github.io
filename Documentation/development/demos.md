@@ -55,6 +55,11 @@ bordure sur tout ; slogans. Une icône se dessine en SVG, d'un trait régulier.
   de 340 à 1900 px de large, sans défilement horizontal de la page.
 - Clavier et lecteur d'écran : vrais `button`, `input`, `select` avec un nom ; focus visible ; `announce()` pour un
   résultat important. Zones tactiles de 44 px sur téléphone.
+- `ctx.root` est déjà le `<main>` de la page : pas de second `main`. Un nom de bouton (`aria-label`) contient le texte
+  visible, dans le même ordre. Une zone qui défile a `tabindex: 0` et un nom. Une case d'en-tête vide est un `td`.
+- Un panneau qui s'ouvre au bouton prend le clavier s'il contient un champ. Un élément décoratif posé sur la zone de jeu a
+  `pointer-events: none`.
+- Le visiteur comprend en cinq secondes quoi faire, et sa première action produit un effet visible.
 - `ctx.reducedMotion` : aucune animation d'ambiance ; l'état final s'affiche directement.
 - Boucle d'animation : toujours `loop()` du kit, qui s'arrête hors de l'écran, et `return false` quand rien ne bouge.
 - Textes FR et EN dans un objet `TEXT`, français d'abord. En français : tutoiement interdit, phrases simples, pas de jargon
@@ -93,6 +98,7 @@ Le serveur tourne déjà sur `http://localhost:4321` (ne pas en lancer un autre)
 node tools/shot.mjs <dossier de sortie> demo/<slug>/ <nom> [--dark] [--mobile] [--full] [--wait=2000]
 npm run capture -- <slug>
 npx vitest run tests/unit/demos/<slug>.test.ts
+npm run check:demo -- <slug>
 npx astro check
 ```
 
@@ -100,4 +106,5 @@ npx astro check
    chevauche ni ne paraisse vide. Au moins deux passes.
 2. Écrire un petit script Playwright temporaire (dans le scratchpad, avec `tools/browser.mjs`) qui clique sur chaque
    commande de la démo, et vérifier qu'il n'y a aucune erreur dans la console.
-3. La couverture montre la démo dans son meilleur état, sans curseur ni infobulle qui cache l'essentiel.
+3. `npm run check:demo` ne signale rien. Un autre lot peut recharger la page pendant une capture : recommencer.
+4. La couverture montre la démo dans son meilleur état, sans curseur ni infobulle qui cache l'essentiel.
