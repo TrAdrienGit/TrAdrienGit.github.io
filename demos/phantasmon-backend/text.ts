@@ -84,7 +84,7 @@ interface Text {
 
 export const TEXT: Record<'fr' | 'en', Text> = {
   fr: {
-    intro: 'Un échange est en cours et Brume est prêt. Cliquez « Je suis prêt » chez Aster et suivez les messages.',
+    intro: 'Un échange est en cours et Brume est prêt. Cliquez «\u00a0Je suis prêt\u00a0» chez Aster et suivez les messages.',
     cases: 'Cas difficiles',
     caseDouble: 'Double validation',
     caseCut: 'Coupure réseau',

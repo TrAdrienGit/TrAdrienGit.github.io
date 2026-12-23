@@ -117,8 +117,8 @@ const facets: { facet: Facet; values: { label: string; value: string; count: num
     .list a { padding: 0; grid-template-columns: minmax(0, 1fr); }
     .list :global(picture) { display: block; grid-column: 1/-1; background: var(--field); border-radius: var(--radius); padding: 1.2rem 0 0 1.2rem; overflow: hidden; margin-bottom: .7rem; }
     .list :global(img) { border-radius: var(--radius) 0 0 0; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top left; }
-    .facts { text-align: left; }
-    .facts span { margin-left: .8rem; }
+    .facts { text-align: left; white-space: normal; }
+    .facts span { min-width: 0; margin-left: .8rem; }
     fieldset { grid-template-columns: minmax(0, 1fr); }
     .choices { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: calc(var(--gutter) - .7rem); scrollbar-width: none; }
     .choices > * { flex: none; }

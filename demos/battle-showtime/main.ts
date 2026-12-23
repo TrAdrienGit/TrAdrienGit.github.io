@@ -1,4 +1,3 @@
-import './style.css';
 import { ACESFilmicToneMapping, BoxGeometry, Group, PCFShadowMap, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { announce, h } from '../_kit/dom';
 import { random } from '../_kit/random';

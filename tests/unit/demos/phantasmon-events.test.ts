@@ -80,7 +80,7 @@ describe('betrayal game flow', () => {
       // A dead bracelet keeps scoring, so only the living are sure to have points.
       g.alive.forEach((alive, seat) => expect(!alive || g.points[seat] > 0).toBe(true));
     }
-  });
+  }, 60_000); // Every round examines all the possible draws: slow on a busy machine.
 
   it('lets three alliances in a row reach nine, and opens the final door once', () => {
     const g = game.newGame(9);

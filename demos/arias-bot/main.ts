@@ -1,4 +1,3 @@
-import './style.css';
 import type { DemoContext } from '../_kit/types';
 import { announce, h, s } from '../_kit/dom';
 import { emblem } from '../_kit/emblem';
@@ -18,7 +17,7 @@ const TEXT = {
     parts: ['Lire les bannis de chaque chaîne', 'Mettre à jour la liste commune', 'Bannir selon les filtres'], bans: (n: number) => `${n} banni${n > 1 ? 's' : ''}`,
     partner: 'partenaire', affiliate: 'affiliée', plain: 'non affiliée', fromBot: (c: string) => `via ${c}`, byMod: 'par la modération', noReason: 'sans commentaire', timeout: 'temporaire',
     unban: 'Débannir', banOne: 'Bannir un spectateur', simulated: 'Actions de modération Twitch, simulées.', channel: 'Chaîne', filters: 'Bans acceptés sur la chaîne',
-    give: 'Give-Only : partage sans recevoir', receive: 'Receive-Only : reçoit sans partager', ignored: 'Les catégories sont ignorées tant que « Sans commentaire » est coché.',
+    give: 'Give-Only : partage sans recevoir', receive: 'Receive-Only : reçoit sans partager', ignored: 'Les catégories sont ignorées tant que «\u00a0Sans commentaire\u00a0» est coché.',
     leave: 'Se déconnecter', join: 'Rejoindre le réseau', joinHelp: 'Demandez un code avec !code, puis saisissez-le ici.', code: 'Code reçu en privé', name: 'Nom de la chaîne', connect: 'Se connecter avec Twitch',
     badCode: 'Code inconnu : retour à l’entrée.', bannedMember: 'You are a banned member.', joined: (n: string) => `${n} a rejoint le réseau.`, left: (n: string) => `${n} a quitté le réseau.`, taken: 'Cette chaîne est déjà inscrite.',
     updated: (a: number, b: number) => `Mise à jour : ${a} ajout(s) à la liste, ${b} bannissement(s) appliqué(s).`,

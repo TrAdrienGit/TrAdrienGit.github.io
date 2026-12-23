@@ -40,10 +40,10 @@
 .dock { padding: .7rem clamp(.7rem, 1.6vw, 1.3rem) .9rem; display: grid; gap: .7rem; }
 .frieze p { display: flex; align-items: baseline; gap: .7rem; font-size: .9rem; color: var(--bs-ink-2); white-space: nowrap; overflow: hidden; }
 .frieze strong { color: var(--bs-ink); font-size: 1rem; font-weight: 760; }
-.track { position: relative; height: 1.7rem; margin-top: .25rem; background: var(--bs-track); border-radius: 3px; overflow: hidden; }
-.segment { position: absolute; top: 0; bottom: 0; overflow: hidden; display: flex; align-items: center; color: var(--bs-ink); }
+.track { position: relative; height: 1.7rem; margin-top: .25rem; border-radius: 3px; overflow: hidden; }
+.segment { position: absolute; top: 0; bottom: 0; overflow: hidden; display: flex; align-items: center; background: var(--bs-track); color: var(--bs-ink); }
 .segment b { padding-left: .55rem; font-size: .8rem; font-weight: 640; white-space: nowrap; }
-.segment.cut { border-left: 3px solid var(--bs-ink); }
+.segment.cut { clip-path: inset(0 0 0 4px round 3px); }
 .segment.blend::before { content: ''; position: absolute; left: 0; bottom: 0; width: .8rem; height: 100%; background: var(--bs-ink); opacity: .35; clip-path: polygon(0 0, 0 100%, 100% 0); }
 .segment.now { background: var(--bs-on); color: var(--bs-on-ink); }
 .head { position: absolute; top: 0; bottom: 0; left: 21.43%; width: 2px; background: var(--bs-accent); }

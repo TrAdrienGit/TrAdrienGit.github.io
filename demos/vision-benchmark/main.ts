@@ -1,4 +1,3 @@
-import './style.css';
 import type { DemoContext } from '../_kit/types';
 import { announce, h, s } from '../_kit/dom';
 import { prChart, thresholdChart, type Sample } from './charts';

@@ -31,6 +31,6 @@ Le dépôt compte environ 36 000 lignes de Java dans 214 fichiers, dont 26 fichi
 - Glissez une créature d'une case à l'autre, au doigt ou au clavier : la requête envoyée s'affiche sous la fenêtre.
 - Cherchez un type, une attaque ou une nature ; les autres créatures s'estompent.
 - Dans l'éditeur, dépassez 510 EV puis enregistrez : le serveur refuse.
-- Dans l'échange, mettez-vous prêt et regardez ce que fait l'autre joueur.
+- Dans l'échange, validez votre côté et regardez ce que fait l'autre joueur.
 
 Les créatures, attaques et joueurs de la démo sont inventés.

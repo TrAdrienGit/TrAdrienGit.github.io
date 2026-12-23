@@ -1,4 +1,3 @@
-import './style.css';
 import type { DemoContext } from '../_kit/types';
 import { h } from '../_kit/dom';
 import { storage } from './data';

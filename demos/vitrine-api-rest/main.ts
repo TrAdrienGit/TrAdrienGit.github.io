@@ -1,4 +1,3 @@
-import './style.css';
 import type { DemoContext } from '../_kit/types';
 import { announce, h, s } from '../_kit/dom';
 import { BLOCK_TYPES, COLLECTION, handle, ROUTES, SCHEMAS, STATUS, takesBody, takesId, type Body, type Change, type Doc, type Kind, type Request, type Response, type Route } from './api';

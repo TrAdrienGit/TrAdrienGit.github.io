@@ -24,8 +24,8 @@ const fr = {
   importOk: (n: number) => `${n} créature${n > 1 ? 's' : ''} prête${n > 1 ? 's' : ''} à importer.`, importEmpty: 'Rien à importer.', imported: (n: number) => `${n} créature(s) importée(s).`, pcFull: 'Le PC est plein.',
   exportTitle: 'Format Showdown', exportText: 'Équipe active, à copier.', copy: 'Copier', copied: 'Copié.', copyFailed: 'Texte sélectionné : Ctrl+C pour copier.',
   errors: {
-    species: (v: string) => `espèce inconnue « ${v} »`, ability: (v: string) => `talent impossible pour cette espèce « ${v} »`, move: (v: string) => `attaque impossible « ${v} »`,
-    item: (v: string) => `objet inconnu « ${v} »`, line: (v: string) => `ligne non reconnue « ${v} »`, block: (n: number, text: string) => `Créature ${n} : ${text}.`,
+    species: (v: string) => `espèce inconnue «\u00a0${v}\u00a0»`, ability: (v: string) => `talent impossible pour cette espèce «\u00a0${v}\u00a0»`, move: (v: string) => `attaque impossible «\u00a0${v}\u00a0»`,
+    item: (v: string) => `objet inconnu «\u00a0${v}\u00a0»`, line: (v: string) => `ligne non reconnue «\u00a0${v}\u00a0»`, block: (n: number, text: string) => `Créature ${n} : ${text}.`,
   },
   refusal: {
     ERROR_LEGALITY_NICKNAME_TOO_LONG: (a: Record<string, string | number>) => `surnom trop long (${a.max} caractères au plus)`,

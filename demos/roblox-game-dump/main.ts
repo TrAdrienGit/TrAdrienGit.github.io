@@ -1,4 +1,3 @@
-import './style.css';
 import type { DemoContext } from '../_kit/types';
 import { announce, h } from '../_kit/dom';
 import { random } from '../_kit/random';

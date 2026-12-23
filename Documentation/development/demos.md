@@ -10,7 +10,8 @@ Contexte complet pour créer la fiche et la démo d'un projet. Exemple à suivre
 | `content/projects/<slug>/project.yaml` | données de la fiche ; le schéma est dans `src/dal/schema.ts` |
 | `content/projects/<slug>/fr.md`, `en.md` | accroche, texte court, texte long |
 | `demos/<slug>/main.ts` | la démo ; exporte `default function mount(ctx: DemoContext)` |
-| `demos/<slug>/*.ts`, `style.css` | son code, son apparence |
+| `demos/<slug>/*.ts` | son code |
+| `demos/<slug>/style.css` | son apparence, chargée par le site : ne pas l'importer dans `main.ts` |
 | `demos/<slug>/capture.mjs` | met la démo en scène pour les images (facultatif) |
 | `public/media/<slug>/` | `cover.webp` (1600 × 1000) et images de la galerie |
 | `tests/unit/demos/<slug>.test.ts` | tests de la logique |

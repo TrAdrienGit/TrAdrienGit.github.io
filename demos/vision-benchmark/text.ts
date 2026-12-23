@@ -18,7 +18,7 @@ export const TEXT = {
       below: (s: string) => `Le modèle l’avait vu, avec une confiance de ${s}. Le seuil l’écarte.`,
       shifted: (v: string) => `Les deux boîtes se recouvrent à ${v}. Il faut 0,50 pour compter juste : c’est à la fois un manqué et une fausse alerte.`,
       duplicate: () => `Cet objet était déjà trouvé. La seconde boîte compte comme une fausse alerte.`,
-      class: (c: string) => `La boîte est bien placée, mais l’objet attendu est de la classe « ${c} ».`,
+      class: (c: string) => `La boîte est bien placée, mais l’objet attendu est de la classe «\u00a0${c}\u00a0».`,
       background: () => `Aucun objet attendu sous cette boîte.`,
     },
     hidden: `Objet en partie caché par une affichette.`,

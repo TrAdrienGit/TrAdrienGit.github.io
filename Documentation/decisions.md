@@ -7,3 +7,5 @@
 - **2026-12-23, thème clair par défaut** quel que soit le réglage du système ; le choix du visiteur est mémorisé.
 - **2026-12-23, dépôt public sous le seul nom du CV.** Contrôlé à chaque construction.
 - **2026-12-23, démo du stage inventée.** Rien ne vient de l'entreprise, et la fiche le dit.
+- **2026-12-23, style de chaque démo inséré à son ouverture.** Importé dans la démo, il serait fusionné avec celui des autres à
+  la construction.
