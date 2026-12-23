@@ -47,8 +47,8 @@ test('filters narrow the list, live in the address and can be cleared', async ({
   await page.goto('/projets/');
   const rows = page.locator('.list li[data-slug]:visible');
   await expect(rows).toHaveCount(projects.length);
-  await page.getByRole('button', { name: /^PHP/ }).click();
-  await expect(page).toHaveURL(/langage=php/);
+  await page.getByRole('button', { name: /^Java\s?\d/ }).click();
+  await expect(page).toHaveURL(/langage=java/);
   const kept = await rows.count();
   expect(kept).toBeGreaterThan(0);
   expect(kept).toBeLessThan(projects.length);

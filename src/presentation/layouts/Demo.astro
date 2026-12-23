@@ -29,7 +29,7 @@ const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inl
       <a href={projectPath(project.slug, lang)}><Icon name="arrow" />{t.closeDemo}</a>
       <h1>{name}</h1>
     </header>
-    <div id="app" data-slug={project.slug} data-lang={lang}></div>
+    <main id="app" data-slug={project.slug} data-lang={lang}></main>
     <script>
       import '../scripts/demo';
     </script>

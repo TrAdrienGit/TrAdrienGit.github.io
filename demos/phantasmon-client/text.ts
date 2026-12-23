@@ -4,7 +4,7 @@ import type { Stat } from './data';
 const fr = {
   pc: 'PC', editor: 'Éditeur', trade: 'Échange', screens: 'Écrans du mod', team: 'Équipe', box: (n: number) => `Boîte ${n} / 16`,
   loose: 'Boîte vrac', teamBox: 'Boîte équipes', previous: 'Boîte précédente', next: 'Boîte suivante',
-  import: 'Importer', export: 'Exporter', search: 'Rechercher…', searchLabel: 'Rechercher dans le PC', clear: 'Effacer la recherche', count: (n: number) => `PC ${n}/480`,
+  import: 'Importer', export: 'Exporter', search: 'Rechercher…', sheet: 'Fiche de la créature', searchLabel: 'Rechercher dans le PC', clear: 'Effacer la recherche', count: (n: number) => `PC ${n}/480`,
   edit: 'Éditer', delete: 'Supprimer', cancel: 'Annuler', save: 'Enregistrer', close: 'Fermer', quit: 'Quitter',
   level: (n: number) => `Nv. ${n}`, lv: (n: number) => `N.${n}`, item: 'Objet tenu', nature: 'Nature', ability: 'Talent', tera: 'Téracristal', teraNone: 'Type d’origine', hidden: 'P. cachée',
   moves: 'Capacités', none: 'Aucun', power: 'Puiss.', accuracy: 'Préc.', totalEv: 'Total EV', empty: 'Case vide', noSelection: 'Sélectionnez une créature', shiny: 'Chromatique',
@@ -50,7 +50,7 @@ const fr = {
 const en: typeof fr = {
   pc: 'PC', editor: 'Editor', trade: 'Trade', screens: 'Screens of the mod', team: 'Team', box: (n) => `Box ${n} / 16`,
   loose: 'Loose box', teamBox: 'Team box', previous: 'Previous box', next: 'Next box',
-  import: 'Import', export: 'Export', search: 'Search…', searchLabel: 'Search the PC', clear: 'Clear the search', count: (n) => `PC ${n}/480`,
+  import: 'Import', export: 'Export', search: 'Search…', sheet: 'Creature sheet', searchLabel: 'Search the PC', clear: 'Clear the search', count: (n) => `PC ${n}/480`,
   edit: 'Edit', delete: 'Delete', cancel: 'Cancel', save: 'Save', close: 'Close', quit: 'Quit',
   level: (n) => `Lv. ${n}`, lv: (n) => `Lv.${n}`, item: 'Held item', nature: 'Nature', ability: 'Ability', tera: 'Tera type', teraNone: 'Original type', hidden: 'Hidden Power',
   moves: 'Moves', none: 'None', power: 'Power', accuracy: 'Acc.', totalEv: 'Total EV', empty: 'Empty slot', noSelection: 'Select a creature', shiny: 'Shiny',

@@ -91,7 +91,7 @@ const en: Strings = {
   otherLangShort: 'FR',
   toDark: 'Switch to dark theme',
   toLight: 'Switch to light theme',
-  downloadCv: 'Download resume',
+  downloadCv: 'Download CV',
   seeProjects: 'See the projects',
   clothHint: 'Grab the cloth',
   clothAlt: 'A large hanging blue cloth with "Adrien Tronchon" printed on it.',

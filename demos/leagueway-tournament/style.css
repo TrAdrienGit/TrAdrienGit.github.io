@@ -26,7 +26,7 @@
 .lw > header input { background: #1a2852; border-color: #4a5986; color: var(--head-ink); }
 .lw > header input::placeholder { color: #b7b9c9; }
 
-.lw main { grid-area: main; overflow: auto; padding: 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.lw .main { grid-area: main; overflow: auto; padding: 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 1.5rem; }
 .name h2 { font-size: clamp(2.4rem, 6cqw, 4.4rem); font-weight: 900; font-stretch: 66%; line-height: .98; text-transform: uppercase; overflow-wrap: anywhere; }
 .name .id { color: var(--ink-2); }
 .states { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
@@ -36,7 +36,7 @@
 .lw .states [aria-pressed='true'] { background: var(--mark); color: var(--mark-ink); }
 .states code { font-size: .8rem !important; font-stretch: 66% !important; }
 .lw .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
-.lw main h3 { font-size: 1.4rem; font-weight: 850; font-stretch: 80%; }
+.lw .main h3 { font-size: 1.4rem; font-weight: 850; font-stretch: 80%; }
 .head form { display: flex; gap: .4rem; }
 .lw .primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .rule { margin: .5rem 0 .8rem; color: var(--ink-2); }
@@ -74,7 +74,7 @@
   .tabs { width: 100%; }
   .lw > header form, .head form { width: 100%; }
   .lw > header input, .head input { flex: 1; }
-  .lw main { overflow: visible; padding: 1.1rem .8rem; }
+  .lw .main { overflow: visible; padding: 1.1rem .8rem; }
   .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lw .states button:nth-child(n) { border-inline-start: 0; border-top: 1px solid var(--line); }
   .lw .states button:nth-child(even) { border-inline-start: 1px solid var(--line); }

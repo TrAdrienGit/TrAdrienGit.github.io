@@ -408,7 +408,7 @@ export default function mount({ root, lang, reducedMotion }: DemoContext) {
       h('div', { class: 'pb-memory' },
         h('h4', null, t.memory),
         h('table', null,
-          h('thead', null, h('tr', null, h('th', null, ''), (['a', 'b'] as Who[]).map((w) => h('th', { scope: 'col' }, name(w))))),
+          h('thead', null, h('tr', null, h('td', null), (['a', 'b'] as Who[]).map((w) => h('th', { scope: 'col' }, name(w))))),
           h('tbody', null,
             h('tr', null, h('th', { scope: 'row' }, t.presence), (['a', 'b'] as Who[]).map((w) => h('td', null, world.presence[w] ? t.here : t.gone))),
             h('tr', null, h('th', { scope: 'row' }, t.ghost), (['a', 'b'] as Who[]).map((w) => h('td', null, species(world.presence[w]?.ghost ?? null)))),

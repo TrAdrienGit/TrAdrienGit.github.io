@@ -42,7 +42,7 @@ export function card(c: Creature | undefined, t: Text, lang: Lang): HTMLElement 
           h('div', null, typeChip(move.type, lang), h('span', { class: `cat ${move.category}` }, t.categories[move.category])));
       }))),
       h('table', null,
-        h('thead', null, h('tr', null, h('th', null, ''), h('th', { scope: 'col' }, 'IV'), h('th', { scope: 'col' }, 'EV'))),
+        h('thead', null, h('tr', null, h('td', null), h('th', { scope: 'col' }, 'IV'), h('th', { scope: 'col' }, 'EV'))),
         h('tbody', null, STATS.map((stat) => h('tr', { class: nature.up === stat ? 'up' : nature.down === stat ? 'down' : '' },
           h('th', { scope: 'row' }, t.stats[stat], nature.up === stat ? ' +' : nature.down === stat ? ' −' : ''),
           h('td', null, String(c.ivs[stat])),

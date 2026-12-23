@@ -78,7 +78,7 @@ export default function mount({ root, lang, reducedMotion }: DemoContext) {
     },
   });
   const legend = h('p', { class: 'legend' }, h('span', { class: 'win' }, t.win), h('span', { class: 'loss' }, t.loss), h('span', { class: 'tr' }, t.trend));
-  const list = h('ol', { class: 'games', 'aria-label': t.matches });
+  const list = h('ol', { class: 'games', tabindex: 0, 'aria-label': t.matches });
   const calls = h('ol', { class: 'calls', 'aria-label': t.calls });
 
   root.append(h('div', { class: 'lu' }, header,

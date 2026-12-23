@@ -7,7 +7,7 @@ import { join } from 'node:path';
 // Names that must never appear, kept as fingerprints: writing them here would publish them.
 const NAMES = new Set(['9aa2cd0ee3d6ed16', 'e7ddef299291b3f9']);
 const PATTERNS = [
-  ['private network address', /\b(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])|192\.168|10\.\d{1,3})\.\d{1,3}\.\d{1,3}\b/],
+  ['private network address', /(?<![\w.])(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])|192\.168|10\.\d{1,3})\.\d{1,3}\.\d{1,3}\b(?!\.\w)/],
   ['personal folder', /[a-z]:[\\/]+users[\\/]+\w+/i],
   ['GitHub token', /\bgh[pousr]_[A-Za-z0-9]{30,}/],
   ['Discord token', /\b[MNO][\w-]{23,27}\.[\w-]{6}\.[\w-]{27,}/],

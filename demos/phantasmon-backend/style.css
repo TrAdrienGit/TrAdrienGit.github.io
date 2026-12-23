@@ -93,7 +93,7 @@
 .pb-checks li span { color: var(--pb-server-ink); }
 .pb-memory table { width: 100%; border-collapse: collapse; font-size: .86rem; table-layout: fixed; }
 .pb-memory th, .pb-memory td { padding: .2rem .25rem; text-align: left; border-bottom: 1px solid var(--pb-server-line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pb-memory th[scope='row'], .pb-memory thead th:first-child { color: var(--pb-server-2); font-weight: 500; width: 34%; }
+.pb-memory th[scope='row'], .pb-memory thead td { color: var(--pb-server-2); font-weight: 500; width: 34%; }
 .pb-memory td.on { color: #9ff0c0; font-weight: 700; }
 .pb-memory p { margin-top: .35rem; }
 .pb-expiry { font-size: .86rem; color: #ffd166; font-weight: 640; font-variant-numeric: tabular-nums; }

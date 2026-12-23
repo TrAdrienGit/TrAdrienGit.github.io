@@ -39,7 +39,7 @@ export function pcScreen(app: App): Screen {
     return slot;
   });
 
-  const card$ = h('div', { class: 'cardbox' });
+  const card$ = h('div', { class: 'cardbox', tabindex: 0, role: 'group', 'aria-label': t.sheet });
   const count = h('span', { class: 'count' });
   const searchField = h('input', { type: 'search', placeholder: t.search, 'aria-label': t.searchLabel, autocomplete: 'off' });
   searchField.addEventListener('input', () => { search = searchField.value.trim(); render(); report(); });
@@ -90,12 +90,13 @@ export function pcScreen(app: App): Screen {
         slot.dataset.uuid = c?.uuid ?? '';
         slot.replaceChildren(...(c ? [
           h('span', { class: 'lv' }, t.lv(c.level)),
+          ' ',
           h('span', { class: 'model' }, creatureArt(c.species, c.shiny)),
           h('span', { class: 'nm' }, name(c)),
           h('span', { class: c.item ? 'has-item' : '', title: items.get(c.item)?.[lang] }),
         ] : []));
       }
-      slot.setAttribute('aria-label', c ? `${placeName(place)} : ${name(c)}, ${t.level(c.level)}${c.shiny ? `, ${t.shiny}` : ''}` : `${placeName(place)} : ${t.empty}`);
+      slot.setAttribute('aria-label', c ? `${placeName(place)} : ${t.lv(c.level)} ${name(c)}${c.shiny ? `, ${t.shiny}` : ''}` : `${placeName(place)} : ${t.empty}`);
       slot.setAttribute('aria-pressed', String(!!c && c.uuid === app.selected));
     });
     roving();
