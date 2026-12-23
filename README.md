@@ -24,6 +24,8 @@ Le site s'ouvre sur `http://localhost:4321`.
 | `npm test` | tests unitaires |
 | `npm run test:e2e` | parcours, démos et accessibilité dans un navigateur |
 | `npm run capture -- <projet>` | images d'un projet, prises dans sa démo |
+| `npm run check:demo -- <projet>` | erreurs, débordements et accessibilité d'une démo |
+| `npm run sync` | écarts entre les dépôts GitHub et les fiches |
 
 La documentation commence dans `Documentation/README.md`.
 

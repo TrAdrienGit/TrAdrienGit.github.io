@@ -1,0 +1,25 @@
+name: UnityScriptDump
+repository: TrAdrienGit/UnityScriptDump
+visibility: public
+linked: true
+rank: standard
+order: 32
+from: 2024-11
+to: 2024-11
+languages: [C#]
+frameworks: [Unity]
+domains: [game, script]
+demo: { kind: rebuilt }
+field: { ground: "#d9d9df", ink: "#15161b" }
+syncedCommit: 904ccffecfb72d37e29af5ee5b684128487cfbc8
+cover:
+  file: cover.webp
+  alt:
+    fr: Plan d'une maison générée, avec ses murs et ses portes, à côté de la liste des étapes de génération
+    en: Plan of a generated house with its walls and doors, next to the list of generation steps
+media:
+  - file: generation.webp
+    still: generation-still.webp
+    alt:
+      fr: Les salles sont posées, fusionnées, murées puis reliées par des portes
+      en: Rooms are laid, merged, walled and then linked by doors

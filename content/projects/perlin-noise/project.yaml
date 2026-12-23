@@ -1,0 +1,29 @@
+name: PerlinNoise
+repository: TrAdrienGit/PerlinNoise
+visibility: public
+linked: true
+rank: standard
+order: 28
+from: 2023-08
+to: 2023-08
+languages: [Python]
+frameworks: [NumPy, Matplotlib]
+domains: [3d, script]
+demo: { kind: rebuilt }
+field: { ground: "#1f5a3c", ink: "#e7f6cf" }
+syncedCommit: 50731d77b543e9c6bb40b1d4b316c4b5300bb7c4
+cover:
+  file: cover.webp
+  alt:
+    fr: Terrain en relief aux couleurs viridis, à côté du détail du calcul en un point
+    en: Raised terrain in viridis colours, next to the computation detailed at one point
+media:
+  - file: map.webp
+    alt:
+      fr: La même carte vue de dessus, en niveaux de gris, avec la grille des points d'interpolation
+      en: The same map seen from above, in grey levels, with the grid of interpolation points
+  - file: rise.webp
+    still: rise-still.webp
+    alt:
+      fr: La carte grise se soulève et devient un relief coloré
+      en: The grey map rises into a coloured relief

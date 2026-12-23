@@ -1,0 +1,29 @@
+name: Roblox_Game_Dump
+repository: TrAdrienGit/Roblox_Game_Dump
+visibility: public
+linked: true
+rank: standard
+order: 33
+from: 2023-08
+to: 2023-08
+languages: [Luau]
+frameworks: [Roblox]
+domains: [game, script]
+demo: { kind: rebuilt }
+field: { ground: "#b3261e", ink: "#ffffff" }
+syncedCommit: 060a069842cfedfaf142464e016ca3efb53a1703
+cover:
+  file: cover.webp
+  alt:
+    fr: Carte de biomes générée par chunks autour d'un joueur, avec les blocs empilés d'un chunk
+    en: Biome map generated in chunks around a player, with the stacked blocks of one chunk
+media:
+  - file: walk.webp
+    still: walk-still.webp
+    alt:
+      fr: Le joueur se déplace et de nouveaux chunks apparaissent autour de lui
+      en: The player moves and new chunks appear around it
+  - file: spread.webp
+    alt:
+      fr: Propagation des biomes arrêtée avec des colonnes restées vierges
+      en: Biome spread stopped with columns left blank

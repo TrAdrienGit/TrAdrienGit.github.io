@@ -1,0 +1,63 @@
+.rb {
+  --rb-bg: #f4e9e6; --rb-panel: #fffaf9; --rb-ink: #25100d; --rb-ink-2: #6a4a45; --rb-line: #e2cbc6; --rb-red: #b3261e; --rb-on: #fff;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) 17.5rem; grid-template-columns: minmax(0, 1fr); height: 100%; min-height: 36rem; background: var(--rb-bg); color: var(--rb-ink);
+}
+[data-theme='dark'] .rb { --rb-bg: #190e0d; --rb-panel: #241513; --rb-ink: #fbeeec; --rb-ink-2: #c9aaa5; --rb-line: #47302c; }
+.rb [hidden] { display: none !important; }
+.rb h2 { font-size: 1.05rem; font-weight: 800; font-stretch: 122%; }
+.rb button { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 3px; font-weight: 700; }
+.rb :focus-visible { outline: 3px solid var(--rb-ink); outline-offset: 2px; }
+
+.rb header { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .65rem 1.1rem; background: var(--rb-red); color: #fff; }
+.rb header :focus-visible { outline-color: #fff; }
+.rb header button { background: #8d1a14; color: #fff; }
+.rb header button:hover { background: #6f130e; }
+.rb-modes { display: flex; gap: 2px; margin-right: auto; }
+.rb header .rb-modes button[aria-pressed='true'] { background: #fff; color: #8d1a14; }
+.rb-seed { display: flex; align-items: center; gap: .5rem; }
+.rb-seed input { width: 6rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; border-radius: 3px; background: #fff; color: #25100d; }
+
+.rb-map { position: relative; min-height: 0; }
+.rb-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+.rb .rb-map canvas:focus-visible { outline-color: var(--rb-red); outline-offset: -3px; }
+.rb-status { position: absolute; left: 1.1rem; bottom: 1rem; max-width: min(30rem, calc(100% - 2.2rem)); padding: .55rem .85rem; border-radius: 3px; background: var(--rb-ink); color: var(--rb-bg); font-weight: 700; line-height: 1.35; pointer-events: none; }
+.rb-status.bad { background: var(--rb-red); color: #fff; }
+
+.rb-tray { display: grid; grid-template-columns: 26rem minmax(0, 1fr) 15rem; gap: 1.6rem; min-height: 0; padding: .9rem 1.1rem; background: var(--rb-panel); border-top: 4px solid var(--rb-red); }
+.rb-iso { position: relative; min-height: 0; }
+.rb-iso canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rb-live, .rb-spread { display: flex; flex-direction: column; gap: .7rem; min-width: 0; min-height: 0; overflow: auto; }
+.rb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem 1.2rem; margin: 0; }
+.rb-facts dt { font-size: .84rem; color: var(--rb-ink-2); }
+.rb-facts dd { margin: 0; font-size: 1.35rem; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.rb-beat { display: grid; gap: .25rem; margin-top: auto; font-size: .86rem; color: var(--rb-ink-2); font-variant-numeric: tabular-nums; }
+.rb-beat progress { width: 100%; height: .5rem; accent-color: var(--rb-red); }
+.rb-spread > * { flex: none; }
+.rb-spread > p { font-size: .94rem; line-height: 1.4; max-width: 40rem; }
+.rb-key { display: inline-flex; align-items: center; gap: .35rem; margin-left: .6rem; }
+.rb-key i { width: 1rem; height: 1rem; background: rgb(196 170 164); border: 1px solid var(--rb-ink-2); }
+.rb-range { display: grid; grid-template-columns: 1fr auto; font-size: .94rem; }
+.rb-range input { grid-column: 1 / -1; width: 100%; height: 1.8rem; margin: 0; accent-color: var(--rb-red); }
+.rb-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rb-actions button { background: var(--rb-ink); color: var(--rb-bg); }
+.rb-actions button:disabled { opacity: .4; }
+.rb-legend { display: flex; flex-direction: column; gap: .5rem; font-size: .9rem; }
+.rb-legend ul { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .8rem; }
+.rb-legend li { display: flex; align-items: center; gap: .45rem; }
+.rb-legend i { width: 1rem; height: 1rem; border: 1px solid var(--rb-ink-2); }
+.rb-legend p { font-size: .84rem; color: var(--rb-ink-2); line-height: 1.35; }
+
+@media (max-width: 900px) {
+  .rb { display: flex; flex-direction: column; overflow: auto; min-height: 0; }
+  .rb > * { flex: none; }
+  .rb header { padding: .5rem; gap: .4rem; }
+  .rb header button { padding: 0 .7rem; font-size: .88rem; }
+  .rb-modes { width: 100%; }
+  .rb-modes button { flex: 1; }
+  .rb-seed { width: 100%; }
+  .rb-map { height: min(24rem, 56vh); }
+  .rb-tray { display: flex; flex-direction: column; gap: 1.1rem; }
+  .rb-iso { flex: none; height: 16rem; }
+  .rb-live, .rb-spread { overflow: visible; }
+  .rb-facts { grid-template-columns: 1fr 1fr; }
+}
