@@ -7,7 +7,7 @@ order: 22
 from: 2022-12
 to: 2023-01
 languages: [Python, SQL, HTML, CSS]
-frameworks: [discord.py, Flask, MySQL, API Twitch]
+frameworks: [discord.py, Flask, MySQL, Twitch API]
 domains: [back-end, tool]
 demo: { kind: rebuilt }
 field: { ground: "#f7b9d0", ink: "#3a0b20" }

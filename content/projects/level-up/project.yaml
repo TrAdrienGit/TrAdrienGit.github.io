@@ -7,7 +7,7 @@ order: 1
 from: 2020-07
 to: 2023-07
 languages: [PHP, JavaScript, SQL]
-frameworks: [MySQL, jQuery, Google Charts, API Riot Games]
+frameworks: [MySQL, jQuery, Google Charts, Riot Games API]
 domains: [front-end, back-end, data]
 demo: { kind: rebuilt }
 field: { ground: "#f4b400", ink: "#15110a" }

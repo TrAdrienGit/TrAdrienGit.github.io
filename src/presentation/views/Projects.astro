@@ -121,6 +121,7 @@ const facets: { facet: Facet; values: { label: string; value: string; count: num
     .facts span { margin-left: .8rem; }
     fieldset { grid-template-columns: minmax(0, 1fr); }
     .choices { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: calc(var(--gutter) - .7rem); scrollbar-width: none; }
+    .choices > * { flex: none; }
     .choices button { white-space: nowrap; min-height: 2.75rem; }
   }
 </style>

@@ -3,7 +3,7 @@ import { random } from '../_kit/random';
 import { CLOSE, OPEN, type Changes, type Player, type SiteMatch } from './scraper';
 
 export const BASE = 'https://recifs.example';
-const AUGMENTS = ['TideCaller', 'SaltForge', 'GlassReef', 'SecondWind', 'DeepPockets', 'LanternKeeper', 'CoralArmor', 'StormDividend', 'OldMap'];
+const AUGMENTS = ['TideCaller', 'SaltForge', 'GlassReef', 'LowTide', 'DeepPockets', 'LanternKeeper', 'CoralArmor', 'StormDividend', 'OldMap'];
 const NAMES: Player[] = [
   { playerName: 'Brisant', region: 'euw1' }, { playerName: 'Nacre', region: 'na1' }, { playerName: 'Houle', region: 'kr' },
   { playerName: 'Ecume', region: 'euw1' }, { playerName: 'Vigie', region: 'br1' }, { playerName: 'Abysse', region: 'na1' },

@@ -15,6 +15,12 @@ mkdirSync(out, { recursive: true });
 const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
 page.on('pageerror', (error) => console.error(`page error: ${error.message}`));
+// Set before every load, so that a reload by the development server does not bring the bar back.
+await page.addInitScript(() => addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = '.demo-bar{display:none!important}';
+  document.head.append(style);
+}));
 
 /** Saves what is on screen, or one element of it, as public/media/<slug>/<name>.webp. */
 const save = async (name, target = page) => {
@@ -40,7 +46,6 @@ const animate = async (name, { frames = 40, every = 80, width = 960, target = pa
 const base = process.env.BASE ?? 'http://localhost:4321';
 const open = async (query = '') => {
   await page.goto(`${base}${option('lang', 'fr') === 'en' ? '/en' : ''}/demo/${slug}/${query}`, { waitUntil: 'load' });
-  await page.addStyleTag({ content: '.demo-bar{display:none!important}' });
   await page.waitForSelector('#app[data-ready]');
   await page.waitForTimeout(Number(option('wait', 1500)));
 };
