@@ -1,0 +1,37 @@
+name: Phantasmon-Client
+repository: TrAdrienGit/Phantasmon-Client
+visibility: public
+linked: true
+rank: featured
+order: 2
+from: 2026-09
+to: 2026-12
+languages: [Java]
+frameworks: [Fabric, Cobblemon, Gradle, JUnit]
+domains: [game, front-end]
+demo: { kind: rebuilt }
+field: { ground: "#06403f", ink: "#dff7ec" }
+fanProject: true
+syncedCommit: 159e7d0c907668d1fe8a9eca6e3fb98271877296
+cover:
+  file: cover.webp
+  alt:
+    fr: PC de la démo, avec l'équipe, la fiche d'une créature et une boîte de rangement
+    en: PC of the demo, with the team, a creature card and a storage box
+media:
+  - file: pc.webp
+    alt:
+      fr: "Le PC dans le jeu : équipe à gauche, fiche au centre, boîte d'équipes à droite, une équipe par ligne"
+      en: "The PC in game: team on the left, card in the middle, team box on the right, one team per row"
+  - file: editor.webp
+    alt:
+      fr: "L'éditeur dans le jeu : aperçu en direct à gauche, IV, EV et attaques à droite"
+      en: "The editor in game: live preview on the left, IVs, EVs and moves on the right"
+  - file: hub.webp
+    alt:
+      fr: Vue aérienne d'un hub, lieu commun à des joueurs venus de serveurs différents
+      en: Aerial view of a hub, a place shared by players from different servers
+  - file: emote.webp
+    alt:
+      fr: Deux avatars dans un hub, dont l'un joue une emote
+      en: Two avatars in a hub, one of them playing an emote
