@@ -37,7 +37,9 @@ function readText(file: string): ProjectText {
   return { ...front, body: marked.parse(parts[2], { async: false }) };
 }
 
-async function readMedia(raw: { file: string; alt: Media['alt']; still?: string }, slug: string): Promise<Media> {
+type RawMedia = { file: string; alt: Media['alt']; still?: string };
+
+async function readMedia(raw: RawMedia, slug: string): Promise<Media> {
   for (const name of [raw.file, raw.still]) {
     if (name && !existsSync(join(ROOT, 'public/media', slug, name)))
       throw new ContentError(`public/media/${slug}/${name} is missing (npm run capture -- ${slug})`);
@@ -47,18 +49,31 @@ async function readMedia(raw: { file: string; alt: Media['alt']; still?: string 
   return { file: url(raw.file), alt: raw.alt, width, height: pageHeight ?? height, still: raw.still && url(raw.still) };
 }
 
-export async function readProject(slug: string, dir = join(ROOT, 'content/projects')): Promise<Project> {
+/** During development a picture may not exist yet: its own capture needs the demo to be served. */
+async function readOptionalMedia(raw: RawMedia | undefined, slug: string, lenient: boolean): Promise<Media | undefined> {
+  if (!raw) return undefined;
+  try {
+    return await readMedia(raw, slug);
+  } catch (error) {
+    if (!lenient) throw error;
+    console.warn(`[content] ${(error as Error).message}`);
+    return undefined;
+  }
+}
+
+export async function readProject(slug: string, dir = join(ROOT, 'content/projects'), lenient = false): Promise<Project> {
   const file = join(dir, slug, 'project.yaml');
   const raw = check(projectSchema, readYaml(file), file);
   const [fr, en] = LANGS.map((lang) => readText(join(dir, slug, `${lang}.md`)));
   if (raw.demo.kind === 'rebuilt' && !existsSync(join(ROOT, 'demos', slug, 'main.ts')))
     throw new ContentError(`demos/${slug}/main.ts is missing: every project has a demo`);
-  const { syncedCommit: _, cover, media, ...rest } = raw;
+  const { syncedCommit: _, cover, scene, media, ...rest } = raw;
   return {
     ...rest,
     slug,
-    cover: cover && (await readMedia(cover, slug)),
-    media: await Promise.all(media.map((m) => readMedia(m, slug))),
+    cover: await readOptionalMedia(cover, slug, lenient),
+    scene: await readOptionalMedia(scene, slug, lenient),
+    media: (await Promise.all(media.map((m) => readOptionalMedia(m, slug, lenient)))).filter((m) => m !== undefined),
     text: { fr, en },
   };
 }
@@ -66,7 +81,7 @@ export async function readProject(slug: string, dir = join(ROOT, 'content/projec
 /** A half-written project stops the build, but not the development server. */
 async function readOrSkip(slug: string, dir: string): Promise<Project | null> {
   try {
-    return await readProject(slug, dir);
+    return await readProject(slug, dir, import.meta.env?.DEV);
   } catch (error) {
     if (!import.meta.env?.DEV) throw error;
     console.warn(`[content] ${slug} skipped: ${(error as Error).message}`);

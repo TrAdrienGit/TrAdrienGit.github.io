@@ -82,7 +82,7 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
 
   {show && (
     <section class="scene show" style={colors(show)}>
-      {show.cover && <Picture media={show.cover} lang={lang} name={`cover-${show.slug}`} decorative />}
+      {(show.scene ?? show.cover) && <Picture media={(show.scene ?? show.cover)!} lang={lang} decorative />}
       <div class="wrap">
         <h2><a href={path(show)}>{show.name}</a></h2>
         <p>{show.text[lang].short}</p>
@@ -172,8 +172,8 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
   .lead img { width: 100%; border-radius: var(--radius) 0 0 var(--radius); }
 
   .system .wrap { padding-block: clamp(3.5rem, 8vw, 8rem); }
-  .system .head { display: grid; grid-template-columns: 7fr 5fr; gap: 1rem clamp(2rem, 6vw, 6rem); align-items: end; }
-  .system h2 { font-size: clamp(2.8rem, 9.5vw, 10rem); font-stretch: 125%; }
+  .system .head { display: grid; grid-template-columns: auto minmax(14rem, 1fr); gap: 1rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  .system h2 { font-size: clamp(2.8rem, 7.8vw, 8.4rem); font-stretch: 125%; }
   .system .head p { font-size: 1.12rem; max-width: 34rem; }
   .system ul { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); margin-top: clamp(2rem, 5vw, 4.5rem); align-items: end; }
   .system li a { display: block; text-decoration: none; }
@@ -185,7 +185,7 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
 
   .show { position: relative; display: grid; min-height: min(92svh, 60rem); align-items: end; }
   .show :global(picture) { position: absolute; inset: 0; }
-  .show :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .show :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; }
   .show .wrap { position: relative; width: 100%; max-width: none; padding-block: 11rem clamp(2rem, 5vw, 4rem); background: linear-gradient(to top, var(--field) 12%, transparent); }
   .show h2 { font-size: clamp(2.5rem, 7.2vw, 7.5rem); max-width: 12ch; }
   .show p { max-width: 38rem; font-size: 1.12rem; margin-block: 1.1rem 1.5rem; }
@@ -215,7 +215,7 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
     .intro, .lead .wrap, .system .head, .path .wrap { grid-template-columns: minmax(0, 1fr); }
     .path ol, .path .link { grid-column: 1; }
     .path h2 { grid-row: auto; }
-    .system ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .system ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
     .system li:first-child { grid-column: 1 / -1; }
     .pair { grid-template-columns: minmax(0, 1fr); }
   }

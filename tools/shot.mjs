@@ -17,6 +17,14 @@ page.on('pageerror', (e) => console.log('error:', e.message));
 if (has('dark')) await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
 await page.goto(new URL(path, (process.env.BASE ?? 'http://localhost:4321') + '/').href, { waitUntil: 'load' });
 await page.waitForTimeout(wait);
+if (has('full')) {
+  // Pictures further down only load once they come close to the screen.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) (scrollTo(0, y), await new Promise((r) => setTimeout(r, 120)));
+    scrollTo(0, 0);
+  });
+  await page.waitForTimeout(600);
+}
 const file = join(out, `${name}${has('mobile') ? '-mobile' : ''}${has('dark') ? '-dark' : ''}.jpg`);
 await page.screenshot({ path: file, type: 'jpeg', quality: 80, fullPage: has('full') });
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -26,6 +26,8 @@ export const projectSchema = z
     field: z.object({ ground: color, ink: color }).strict(),
     fanProject: z.boolean().default(false),
     cover: media.optional(),
+    /** Large picture without interface, for a full-width scene of the home page. */
+    scene: media.optional(),
     media: z.array(media).default([]),
     /** Last commit of the repository this page was written from, read by tools/sync-github.mjs. */
     syncedCommit: z.string().optional(),

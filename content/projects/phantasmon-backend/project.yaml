@@ -1,0 +1,20 @@
+name: Phantasmon-Backend
+repository: TrAdrienGit/Phantasmon-Backend
+visibility: public
+linked: true
+rank: featured
+order: 3
+from: 2026-09
+to: 2026-12
+languages: [Java, SQL]
+frameworks: [Spring Boot, Spring Security, Hibernate, PostgreSQL, Flyway, WebSocket, JWT, JUnit, Testcontainers]
+domains: [back-end, game]
+demo: { kind: rebuilt }
+field: { ground: "#0b2f4a", ink: "#d8ecff" }
+fanProject: true
+syncedCommit: ca440b672de4a3377798eaa61fd3514da7bb3725
+cover:
+  file: cover.webp
+  alt:
+    fr: Deux clients de part et d'autre du serveur, avec les messages d'un échange de créatures qui circulent entre eux
+    en: Two clients on either side of the server, with the messages of a creature trade travelling between them

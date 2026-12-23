@@ -18,6 +18,11 @@ cover:
   alt:
     fr: Démo de Battle Showtime, deux créatures inventées en pleine attaque sur une arène, avec la frise des plans de caméra
     en: Battle Showtime demo, two invented creatures in the middle of a move on an arena, with the strip of camera shots
+scene:
+  file: scene.webp
+  alt:
+    fr: Un oiseau géant face à un rayon doré, entre des cerisiers en fleurs
+    en: A giant bird facing a golden beam, among cherry trees in bloom
 media:
   - file: z-move.webp
     alt:

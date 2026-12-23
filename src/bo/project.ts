@@ -46,6 +46,7 @@ export interface Project {
   field: { ground: string; ink: string };
   fanProject: boolean;
   cover?: Media;
+  scene?: Media;
   media: Media[];
   text: Record<Lang, ProjectText>;
 }
