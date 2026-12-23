@@ -23,5 +23,5 @@ state is not checked: these are the first two points to revisit.
 The demo reproduces the service as it is, error messages included.
 
 - Register players, switch to "Registration open" and try again.
-- Register the same person twice: nothing prevents it.
+- Register the same person twice and read what the service answers.
 - Create another tournament and replay the two tests of the repository.

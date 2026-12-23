@@ -23,5 +23,5 @@ changement d'état n'est pas contrôlé : ce sont les deux premiers points à re
 La démo reprend le service tel quel, avec ses messages d'erreur.
 
 - Inscrire des joueurs, puis passer en « Inscriptions ouvertes » et essayer encore.
-- Inscrire deux fois la même personne : rien ne l'empêche.
+- Inscrire deux fois la même personne et lire la réponse du service.
 - Créer un autre tournoi et rejouer les deux tests du dépôt.

@@ -1,0 +1,20 @@
+name: Visuel-Phantasmon
+repository: TrAdrienGit/Visuel-Phantasmon
+visibility: private
+linked: false
+rank: standard
+order: 24
+from: 2026-11
+to: 2026-12
+languages: [TypeScript, Python]
+frameworks: [Canvas, ComfyUI, FFmpeg, Puppeteer]
+domains: [tool, script]
+demo: { kind: rebuilt }
+field: { ground: "#ffd9a0", ink: "#2c1600" }
+fanProject: true
+syncedCommit: 1671e5e8b007e688ebc2bd6d56eead3ec56ec049
+cover:
+  file: cover.webp
+  alt:
+    fr: Studio de Visuel-Phantasmon, avec les réglages d'un plan, sa description en YAML, l'image verticale d'un phare et la ligne de temps
+    en: Visuel-Phantasmon studio, with the settings of a shot, its YAML description, the vertical picture of a lighthouse and the timeline

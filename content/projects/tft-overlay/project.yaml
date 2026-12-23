@@ -1,0 +1,20 @@
+name: TFT_Overlay
+repository: TrAdrienGit/TFT_Overlay
+visibility: private
+linked: false
+rank: standard
+order: 23
+from: 2023-04
+to: 2023-04
+languages: [C++]
+frameworks: [Dear ImGui, GLFW, OpenGL, OpenCV, libcurl, JsonCpp]
+domains: [tool, game]
+demo: { kind: rebuilt }
+field: { ground: "#0e3d5c", ink: "#f7e7bd" }
+fanProject: true
+syncedCommit: 19c61d650666c285fa0c96074704542829202f67
+cover:
+  file: cover.webp
+  alt:
+    fr: Plateau de jeu inventé avec la fenêtre Debug de la surimpression, une forme violette transparente et les commandes à droite
+    en: Invented game board with the Debug window of the overlay, a transparent purple shape and the controls on the right
