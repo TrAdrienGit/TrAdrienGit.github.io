@@ -30,7 +30,7 @@ const systemText = {
 const also = lang === 'fr' ? 'Et aussi' : 'And also';
 const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.ink}`;
 ---
-<Page lang={lang} title={`${profile.name}, ${profile.role[lang].toLowerCase()}`} description={`${profile.pitch[lang]} ${profile.availability[lang]}.`} other={ROUTES.home[lang === 'fr' ? 'en' : 'fr']}>
+<Page lang={lang} title={`${profile.name}, ${profile.role[lang]}`} description={`${profile.pitch[lang]} ${profile.availability[lang]}.`} other={ROUTES.home[lang === 'fr' ? 'en' : 'fr']}>
   <section class="opening">
     <div class="stage" data-name={profile.name}>
       <canvas role="img" aria-label={t.clothAlt}></canvas>
