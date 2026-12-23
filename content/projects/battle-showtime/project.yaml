@@ -1,0 +1,45 @@
+name: Battle Showtime
+repository: TrAdrienGit/Cobblemon-Battle-Showtime
+visibility: public
+linked: true
+rank: featured
+order: 5
+from: 2026-10
+to: 2026-12
+languages: [Java, GLSL]
+frameworks: [Fabric, Cobblemon, Mixin, JUnit]
+domains: [game, 3d]
+demo: { kind: rebuilt }
+field: { ground: "#35102d", ink: "#ffe4f0" }
+fanProject: true
+syncedCommit: dc2a352194776344342cfad2bb61b1f1bfcd8c0c
+cover:
+  file: cover.webp
+  alt:
+    fr: Démo de Battle Showtime, deux créatures inventées en pleine attaque sur une arène, avec la frise des plans de caméra
+    en: Battle Showtime demo, two invented creatures in the middle of a move on an arena, with the strip of camera shots
+media:
+  - file: z-move.webp
+    alt:
+      fr: Une grande capacité Z touche sa cible dans le stade de l'Ultra-Dimension
+      en: A grand Z-Move lands on its target in the Ultra Space stadium
+  - file: mega.webp
+    alt:
+      fr: Méga-Évolution, avec une sphère lumineuse et des rayons qui remplissent l'écran
+      en: Mega Evolution, with a glowing sphere and rays filling the screen
+  - file: intro.webp
+    alt:
+      fr: Plan d'ouverture d'une intro, l'arène vue en plongée sous le titre du combat
+      en: Opening shot of an intro, the arena seen from above under the title of the battle
+  - file: fire.webp
+    alt:
+      fr: La caméra filme derrière l'attaquant et son dresseur, avec l'adversaire au fond
+      en: The camera films from behind the attacker and its trainer, with the opponent beyond
+  - file: disco.webp
+    alt:
+      fr: Ambiance Disco, des projecteurs colorés au-dessus du terrain
+      en: Disco ambiance, coloured spotlights over the field
+  - file: spectral.webp
+    alt:
+      fr: Ambiance Spectral, une brume verte sur le même terrain
+      en: Spectral ambiance, a green mist over the same field
