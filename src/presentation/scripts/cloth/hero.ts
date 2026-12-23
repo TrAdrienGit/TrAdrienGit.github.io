@@ -1,4 +1,5 @@
 import { Cloth, type Vec3 } from '@/bll/cloth/engine';
+import { pacer } from '@/bll/cloth/pace';
 import { ClothRenderer, type Camera, type Look } from './renderer';
 
 const DYE: Vec3 = [0.06, 0.17, 0.84];
@@ -111,6 +112,7 @@ export async function mountCloth(stage: HTMLElement, canvas: HTMLCanvasElement, 
   let depth = 0;
   let gust = 0;
   let still = 0;
+  const afford = pacer(6);
 
   const resize = () => {
     const box = stage.getBoundingClientRect();
@@ -192,7 +194,11 @@ export async function mountCloth(stage: HTMLElement, canvas: HTMLCanvasElement, 
       still += elapsed;
       gust *= Math.exp(-elapsed * 1.6);
       cloth.wind.strength = calm.matches ? 0 : 9 + gust;
-      for (let n = 0; debt >= STEP && n < 3; n++, debt -= STEP) cloth.step(STEP);
+      for (let n = 0; debt >= STEP && n < 3; n++, debt -= STEP) {
+        const start = performance.now();
+        cloth.step(STEP);
+        cloth.substeps = afford(performance.now() - start);
+      }
       if (debt > STEP * 3) debt = 0;
     }
     renderer.draw(camera, LOOKS[theme()]);

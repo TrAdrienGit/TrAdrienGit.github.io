@@ -275,25 +275,35 @@ export class Cloth {
   }
 
   private solve(h: number, forward: boolean): void {
+    // The busiest loop of the page, some 200,000 links per frame: plain variables only, nothing to allocate.
     const { positions: p, pairs, lengths, soft, fixed } = this;
     const n = lengths.length;
     const inverse = 1 / (h * h);
-    for (let s = 0; s < n; s++) {
-      const c = forward ? s : n - 1 - s;
-      const [a, b] = [pairs[c * 2], pairs[c * 2 + 1]];
-      const [wa, wb] = [fixed[a] ? 0 : 1, fixed[b] ? 0 : 1];
-      if (!(wa + wb)) continue;
-      const [i, j] = [a * 3, b * 3];
-      const [x, y, z] = [p[j] - p[i], p[j + 1] - p[i + 1], p[j + 2] - p[i + 2]];
+    const direction = forward ? 1 : -1;
+    for (let s = 0, c = forward ? 0 : n - 1; s < n; s++, c += direction) {
+      const a = pairs[c * 2];
+      const b = pairs[c * 2 + 1];
+      const wa = 1 - fixed[a];
+      const wb = 1 - fixed[b];
+      if (wa + wb === 0) continue;
+      const i = a * 3;
+      const j = b * 3;
+      const x = p[j] - p[i];
+      const y = p[j + 1] - p[i + 1];
+      const z = p[j + 2] - p[i + 2];
       const distance = Math.sqrt(x * x + y * y + z * z);
       if (distance < 1e-6) continue;
       const pull = (distance - lengths[c]) / (distance * (wa + wb + soft[c] * inverse));
-      p[i] += x * pull * wa;
-      p[i + 1] += y * pull * wa;
-      p[i + 2] += z * pull * wa;
-      p[j] -= x * pull * wb;
-      p[j + 1] -= y * pull * wb;
-      p[j + 2] -= z * pull * wb;
+      if (wa) {
+        p[i] += x * pull;
+        p[i + 1] += y * pull;
+        p[i + 2] += z * pull;
+      }
+      if (wb) {
+        p[j] -= x * pull;
+        p[j + 1] -= y * pull;
+        p[j + 2] -= z * pull;
+      }
     }
   }
 
