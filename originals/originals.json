@@ -1,0 +1,34 @@
+{
+  "ui-designer": {
+    "repository": "TrAdrienGit/UI-Designer",
+    "commit": "c39ca48a4d4d8b82fbbf708c3ce388f410259c06",
+    "build": [
+      "node",
+      "scripts/build.mjs",
+      "--production"
+    ],
+    "output": "dist/renderer",
+    "replace": [
+      {
+        "file": "index.html",
+        "from": "<script src=\"app.js\"></script>",
+        "to": "<script src=\"desktop-shim.js\"></script>\n  <script src=\"app.js\"></script>"
+      },
+      {
+        "file": "index.html",
+        "from": "<head>",
+        "to": "<head>\n  <meta name=\"robots\" content=\"noindex\">"
+      },
+      {
+        "file": "index.html",
+        "from": "script-src 'self'; style-src 'self' 'unsafe-inline'",
+        "to": "script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
+      },
+      {
+        "file": "index.html",
+        "from": "frame-src uidpreview: blob:",
+        "to": "frame-src blob:"
+      }
+    ]
+  }
+}

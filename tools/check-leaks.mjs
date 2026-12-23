@@ -16,7 +16,9 @@ const PATTERNS = [
   ['database host', /\b[\w-]+\.[\w-]+\.rds\.amazonaws\.com\b/],
 ];
 const EMAIL = /[\w.+-]+@[\w-]+\.[a-z]{2,}(?:\.[a-z]{2,})?/gi;
-const ALLOWED_EMAIL = /@(?:example\.(?:com|org|test)|anthropic\.com|gmail\.com$)/i;
+// Made-up addresses, and the one of the CV.
+const OWN = /^email: (.+)$/m.exec(readFileSync('content/profile.yaml', 'utf8'))[1].trim().toLowerCase();
+const isAllowed = (email) => email.toLowerCase() === OWN || /@(?:ex[ae]mples?\.[a-z]+|anthropic\.com)$/i.test(email);
 const BINARY = /\.(?:webp|png|jpe?g|gif|ico|woff2?|pdf|wasm|glb|bin)$/i;
 
 const fingerprint = (word) => createHash('sha256').update(word).digest('hex').slice(0, 16);
@@ -34,7 +36,7 @@ for (const file of files) {
     continue; // Deleted but still in the index.
   }
   for (const [label, pattern] of PATTERNS) if (pattern.test(text)) found.push(`${file}: ${label}`);
-  for (const [email] of text.matchAll(EMAIL)) if (!ALLOWED_EMAIL.test(email)) found.push(`${file}: e-mail address`);
+  for (const [email] of text.matchAll(EMAIL)) if (!isAllowed(email)) found.push(`${file}: e-mail address`);
   const words = new Set(text.toLowerCase().split(/[^\p{L}\p{N}]+/u));
   for (const word of words) if (NAMES.has(fingerprint(word))) found.push(`${file}: private name`);
 }

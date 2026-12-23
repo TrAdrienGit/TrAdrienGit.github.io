@@ -1,6 +1,6 @@
 ---
 import type { Lang, Project } from '@/bo/project';
-import { cvFile, projectPath, ROUTES, strings } from '@/bll/i18n';
+import { cvFile, projectPath, ROUTES, say, strings } from '@/bll/i18n';
 import { listProjects, readCv, readProfile } from '@/dal/content';
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
@@ -126,7 +126,7 @@ const colors = (p: Project) => `--field:${p.field.ground};--on-field:${p.field.i
         {[...cv.experience, ...cv.education.slice(0, 3)].map((e) => (
           <li>
             <span class="quiet">{e.period[lang]}</span>
-            <div><h3>{e.title[lang]}</h3><p>{e.place}{e.city && `, ${e.city}`}</p></div>
+            <div><h3>{e.title[lang]}</h3><p>{say(e.place, lang)}{e.city && `, ${e.city}`}</p></div>
           </li>
         ))}
       </ol>

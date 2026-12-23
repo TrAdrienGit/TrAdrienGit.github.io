@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run originals && npm run cv && astro build && npm run leaks",
+    "build": "npm run cv && astro build && npm run leaks",
     "build:site": "astro build",
     "preview": "astro preview",
     "check": "astro check",

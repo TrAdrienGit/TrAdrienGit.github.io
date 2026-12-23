@@ -14,7 +14,7 @@ export interface Profile {
 
 export interface CvEntry {
   title: Localized;
-  place: string;
+  place: string | Localized;
   city?: string;
   period: Localized;
   details: { fr: string[]; en: string[] };
@@ -23,13 +23,14 @@ export interface CvEntry {
 export interface SkillGroup {
   name: Localized;
   /** Names wrapped in ** are the strongest ones. */
-  items: string[];
+  items: (string | Localized)[];
 }
 
 export interface Cv {
   title: Localized;
   summary: Localized;
   experience: CvEntry[];
+  projects: { name: string; slug: string; line: Localized }[];
   education: CvEntry[];
   skills: SkillGroup[];
   languages: Localized[];

@@ -1,4 +1,7 @@
-import type { Domain, Lang } from '@/bo/project';
+import type { Domain, Lang, Localized } from '@/bo/project';
+
+/** Text that may be the same in both languages. */
+export const say = (text: string | Localized, lang: Lang) => (typeof text === 'string' ? text : text[lang]);
 
 export const DOMAIN_LABELS: Record<Lang, Record<Domain, string>> = {
   fr: { 'front-end': 'Front-end', 'back-end': 'Back-end', game: 'Jeu et mod', '3d': '3D', data: 'Données', tool: 'Outil', script: 'Script' },

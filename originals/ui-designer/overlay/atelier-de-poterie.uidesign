@@ -1,0 +1,567 @@
+{
+  "format": "ui-designer-project",
+  "version": 2,
+  "name": "Atelier de poterie",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "viewportHeight": 720,
+    "background": "#f6ead9",
+    "backgroundImage": "",
+    "backgroundFit": "cover",
+    "transparent": false
+  },
+  "grid": {
+    "size": 10,
+    "visible": true,
+    "snap": true
+  },
+  "elements": [
+    {
+      "id": "el6",
+      "type": "container",
+      "name": "en-tete",
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 80,
+      "hidden": false,
+      "locked": false,
+      "fixed": false,
+      "cssClass": "",
+      "style": {
+        "fontFamily": "Georgia, serif",
+        "background": "#f6ead9"
+      },
+      "props": {
+        "boxTag": "header"
+      },
+      "children": [
+        {
+          "id": "el1",
+          "type": "text",
+          "name": "logo",
+          "x": 60,
+          "y": 20,
+          "width": 260,
+          "height": 40,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Georgia, serif",
+            "color": "#2b1a12",
+            "fontSize": 26,
+            "fontWeight": 700
+          },
+          "props": {
+            "text": "Terre & Tour"
+          },
+          "children": []
+        },
+        {
+          "id": "el2",
+          "type": "text",
+          "name": "lien-cours",
+          "x": 800,
+          "y": 25,
+          "width": 80,
+          "height": 30,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "color": "#2b1a12",
+            "fontSize": 16
+          },
+          "props": {
+            "text": "Cours",
+            "tag": "span"
+          },
+          "children": []
+        },
+        {
+          "id": "el3",
+          "type": "text",
+          "name": "lien-atelier",
+          "x": 890,
+          "y": 25,
+          "width": 80,
+          "height": 30,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "color": "#2b1a12",
+            "fontSize": 16
+          },
+          "props": {
+            "text": "Atelier",
+            "tag": "span"
+          },
+          "children": []
+        },
+        {
+          "id": "el4",
+          "type": "text",
+          "name": "lien-acces",
+          "x": 980,
+          "y": 25,
+          "width": 80,
+          "height": 30,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "color": "#2b1a12",
+            "fontSize": 16
+          },
+          "props": {
+            "text": "Accès",
+            "tag": "span"
+          },
+          "children": []
+        },
+        {
+          "id": "el5",
+          "type": "button",
+          "name": "bouton-reserver",
+          "x": 1080,
+          "y": 18,
+          "width": 140,
+          "height": 44,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "background": "#2b1a12",
+            "color": "#f6ead9",
+            "borderRadius": 4,
+            "fontSize": 15,
+            "textAlign": "center",
+            "extraCss": "cursor: pointer"
+          },
+          "props": {
+            "text": "Réserver",
+            "href": "#prenom"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "el12",
+      "type": "container",
+      "name": "presentation",
+      "x": 0,
+      "y": 80,
+      "width": 720,
+      "height": 640,
+      "hidden": false,
+      "locked": false,
+      "fixed": false,
+      "cssClass": "",
+      "style": {
+        "fontFamily": "Georgia, serif",
+        "background": "#b5482a"
+      },
+      "props": {
+        "boxTag": "section"
+      },
+      "children": [
+        {
+          "id": "el7",
+          "type": "text",
+          "name": "titre",
+          "x": 60,
+          "y": 60,
+          "width": 600,
+          "height": 220,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Georgia, serif",
+            "color": "#f6ead9",
+            "fontSize": 62,
+            "fontWeight": 700,
+            "verticalAlign": "start",
+            "extraCss": "line-height: 1.08"
+          },
+          "props": {
+            "text": "Trois heures, un tour, un bol à vous.",
+            "tag": "h1"
+          },
+          "children": []
+        },
+        {
+          "id": "el8",
+          "type": "text",
+          "name": "texte",
+          "x": 60,
+          "y": 300,
+          "width": 470,
+          "height": 90,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "color": "#f6ead9",
+            "fontSize": 18,
+            "verticalAlign": "start",
+            "extraCss": "line-height: 1.5"
+          },
+          "props": {
+            "text": "Un cours en petit groupe pour apprendre à centrer, monter et tourner la terre. La pièce est cuite et émaillée sur place."
+          },
+          "children": []
+        },
+        {
+          "id": "el10",
+          "type": "container",
+          "name": "bol",
+          "x": 330,
+          "y": 430,
+          "width": 300,
+          "height": 170,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Georgia, serif",
+            "background": "#f6ead9",
+            "borderRadius": 0,
+            "extraCss": "border-radius: 14px 14px 150px 150px"
+          },
+          "props": {},
+          "children": [
+            {
+              "id": "el9",
+              "type": "container",
+              "name": "bol-email",
+              "x": 0,
+              "y": 0,
+              "width": 300,
+              "height": 52,
+              "hidden": false,
+              "locked": false,
+              "fixed": false,
+              "cssClass": "",
+              "style": {
+                "fontFamily": "Georgia, serif",
+                "background": "#23483b",
+                "extraCss": "border-radius: 14px 14px 40px 60px"
+              },
+              "props": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "el11",
+          "type": "container",
+          "name": "bol-pied",
+          "x": 420,
+          "y": 600,
+          "width": 120,
+          "height": 16,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Georgia, serif",
+            "background": "#f6ead9",
+            "borderRadius": 2
+          },
+          "props": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "el23",
+      "type": "container",
+      "name": "reservation",
+      "x": 780,
+      "y": 130,
+      "width": 440,
+      "height": 530,
+      "hidden": false,
+      "locked": false,
+      "fixed": false,
+      "cssClass": "",
+      "style": {
+        "fontFamily": "Georgia, serif",
+        "background": "#ffffff",
+        "borderRadius": 8
+      },
+      "props": {
+        "boxTag": "aside"
+      },
+      "children": [
+        {
+          "id": "el13",
+          "type": "text",
+          "name": "titre-reservation",
+          "x": 40,
+          "y": 30,
+          "width": 360,
+          "height": 44,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Georgia, serif",
+            "color": "#2b1a12",
+            "fontSize": 32,
+            "fontWeight": 700
+          },
+          "props": {
+            "text": "Votre place",
+            "tag": "h2"
+          },
+          "children": []
+        },
+        {
+          "id": "el14",
+          "type": "text",
+          "name": "label-prenom",
+          "x": 40,
+          "y": 90,
+          "width": 360,
+          "height": 24,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "color": "#2b1a12",
+            "fontSize": 14
+          },
+          "props": {
+            "text": "Prénom",
+            "tag": "label"
+          },
+          "children": []
+        },
+        {
+          "id": "el15",
+          "type": "input",
+          "name": "prenom",
+          "x": 40,
+          "y": 116,
+          "width": 360,
+          "height": 44,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "background": "#ffffff",
+            "borderColor": "#c9b8a6",
+            "borderWidth": 1,
+            "borderRadius": 4,
+            "fontSize": 16,
+            "padding": 12
+          },
+          "props": {
+            "placeholder": "Camille"
+          },
+          "children": []
+        },
+        {
+          "id": "el16",
+          "type": "text",
+          "name": "label-jour",
+          "x": 40,
+          "y": 176,
+          "width": 360,
+          "height": 24,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "color": "#2b1a12",
+            "fontSize": 14
+          },
+          "props": {
+            "text": "Jour",
+            "tag": "label"
+          },
+          "children": []
+        },
+        {
+          "id": "el17",
+          "type": "select",
+          "name": "jour",
+          "x": 40,
+          "y": 202,
+          "width": 360,
+          "height": 44,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "background": "#ffffff",
+            "borderColor": "#c9b8a6",
+            "borderWidth": 1,
+            "borderRadius": 4,
+            "fontSize": 16,
+            "padding": 10
+          },
+          "props": {
+            "items": [
+              "Samedi matin",
+              "Samedi après-midi",
+              "Dimanche matin"
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "el18",
+          "type": "text",
+          "name": "label-places",
+          "x": 40,
+          "y": 262,
+          "width": 360,
+          "height": 24,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "color": "#2b1a12",
+            "fontSize": 14
+          },
+          "props": {
+            "text": "Nombre de places",
+            "tag": "label"
+          },
+          "children": []
+        },
+        {
+          "id": "el19",
+          "type": "slider",
+          "name": "places",
+          "x": 40,
+          "y": 290,
+          "width": 360,
+          "height": 30,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Georgia, serif"
+          },
+          "props": {
+            "value": 2,
+            "min": 1,
+            "max": 6,
+            "accent": "#b5482a"
+          },
+          "children": []
+        },
+        {
+          "id": "el20",
+          "type": "checkbox",
+          "name": "debutant",
+          "x": 40,
+          "y": 336,
+          "width": 360,
+          "height": 30,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "fontSize": 16,
+            "color": "#2b1a12"
+          },
+          "props": {
+            "text": "C'est mon premier cours",
+            "checked": true,
+            "accent": "#b5482a"
+          },
+          "children": []
+        },
+        {
+          "id": "el21",
+          "type": "toggle",
+          "name": "cuisson",
+          "x": 40,
+          "y": 376,
+          "width": 360,
+          "height": 30,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "fontSize": 16,
+            "color": "#2b1a12"
+          },
+          "props": {
+            "text": "Cuisson et émail compris",
+            "checked": true,
+            "accent": "#23483b"
+          },
+          "children": []
+        },
+        {
+          "id": "el22",
+          "type": "button",
+          "name": "valider",
+          "x": 40,
+          "y": 430,
+          "width": 360,
+          "height": 56,
+          "hidden": false,
+          "locked": false,
+          "fixed": false,
+          "cssClass": "",
+          "style": {
+            "fontFamily": "Segoe UI, Roboto, sans-serif",
+            "background": "#b5482a",
+            "color": "#ffffff",
+            "borderRadius": 4,
+            "fontSize": 18,
+            "fontWeight": 700,
+            "textAlign": "center",
+            "extraCss": "cursor: pointer"
+          },
+          "props": {
+            "text": "Réserver ma place",
+            "onClick": "this.textContent = 'À samedi, ' + (document.querySelector('#prenom').value || 'Camille') + ' !';"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

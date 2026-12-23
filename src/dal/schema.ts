@@ -55,7 +55,7 @@ export const profileSchema = z
   .strict();
 
 const cvEntry = z
-  .object({ title: localized, place: z.string(), city: z.string().optional(), period: localized, details: localizedList })
+  .object({ title: localized, place: z.union([z.string(), localized]), city: z.string().optional(), period: localized, details: localizedList })
   .strict();
 
 export const cvSchema = z
@@ -63,8 +63,9 @@ export const cvSchema = z
     title: localized,
     summary: localized,
     experience: z.array(cvEntry).min(1),
+    projects: z.array(z.object({ name: z.string(), slug: z.string(), line: localized }).strict()).default([]),
     education: z.array(cvEntry).min(1),
-    skills: z.array(z.object({ name: localized, items: z.array(z.string()).min(1) }).strict()).min(1),
+    skills: z.array(z.object({ name: localized, items: z.array(z.union([z.string(), localized])).min(1) }).strict()).min(1),
     languages: z.array(localized),
     interests: z.array(localized),
   })

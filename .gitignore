@@ -145,7 +145,6 @@ desktop.ini
 /dist/
 /.astro/
 /.cache/
-/public/originals/
 /public/cv/
 /test-results/
 /playwright-report/

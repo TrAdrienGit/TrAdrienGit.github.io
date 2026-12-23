@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '@/bo/project';
-import { cvFile, ROUTES, strings } from '@/bll/i18n';
+import { cvFile, ROUTES, say, strings } from '@/bll/i18n';
 import { readCv, readProfile } from '@/dal/content';
 import Page from '../layouts/Page.astro';
 import Icon from '../components/Icon.astro';
@@ -27,7 +27,7 @@ const strong = (item: string) => item.replaceAll('**', '');
         {entries.map((e) => (
           <li>
             <h3>{e.title[lang]}</h3>
-            <p>{e.place}{e.city && `, ${e.city}`}</p>
+            <p>{say(e.place, lang)}{e.city && `, ${e.city}`}</p>
             <p class="quiet">{e.period[lang]}</p>
             {e.details[lang].length > 0 && <ul>{e.details[lang].map((d) => <li>{d}</li>)}</ul>}
           </li>
@@ -40,7 +40,7 @@ const strong = (item: string) => item.replaceAll('**', '');
       <h2>{t.skills}</h2>
       <dl>
         {cv.skills.map((g) => (
-          <div><dt>{g.name[lang]}</dt><dd>{g.items.map((i) => <span class:list={{ strong: i.startsWith('**') }}>{strong(i)}</span>)}</dd></div>
+          <div><dt>{g.name[lang]}</dt><dd>{g.items.map((item) => say(item, lang)).map((i) => <span class:list={{ strong: i.startsWith('**') }}>{strong(i)}</span>)}</dd></div>
         ))}
       </dl>
     </div>

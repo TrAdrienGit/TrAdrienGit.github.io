@@ -1,0 +1,19 @@
+name: UI-Designer
+repository: TrAdrienGit/UI-Designer
+visibility: public
+linked: true
+rank: featured
+order: 6
+from: 2026-11
+to: 2026-12
+languages: [TypeScript, HTML, CSS]
+frameworks: [Electron, esbuild, Vitest]
+domains: [front-end, tool]
+demo: { kind: original, path: /originals/ui-designer/index.html }
+field: { ground: "#ff5a36", ink: "#1c0803" }
+syncedCommit: c39ca48a4d4d8b82fbbf708c3ce388f410259c06
+cover:
+  file: cover.webp
+  alt:
+    fr: "UI Designer : une page de réservation sur le canevas, la boîte à outils à gauche, les propriétés et les calques à droite"
+    en: "UI Designer: a booking page on the canvas, the toolbox on the left, properties and layers on the right"
