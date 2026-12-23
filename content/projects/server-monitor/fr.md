@@ -35,7 +35,7 @@ La machine, ses services et ses chiffres sont inventés.
 - Éteignez le cloud, redémarrez ou éteignez le serveur.
 - Parcourez le disque dans le navigateur.
 
-## Ce que j'en retire
+## Bilan
 
-C'est un petit outil personnel, sans suite de tests dans son dépôt. L'essentiel du travail a porté sur ce que la page
-n'a pas le droit de faire.
+Un petit outil personnel, sans suite de tests dans son dépôt. Une grande partie du code sert à limiter ce que la page a le
+droit de faire.

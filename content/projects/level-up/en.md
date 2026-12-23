@@ -24,8 +24,7 @@ Averages are recalculated for every filter (ranked games, champion), and the ful
 - Hover the curve or the list: each one highlights the other. Arrow keys work too.
 - "Export" downloads a real CSV file.
 
-## What I learned
+## Summary
 
-This is my oldest project still online, worked on between 2020 and 2023. It taught me to deal with an API that has its own
-rules, and to keep the external call, the database and the calculation apart. Today I would use prepared statements and a single
-games table instead of one table per player.
+A project worked on between 2020 and 2023, with the API call, the database and the calculation kept apart. To redo today:
+prepared statements, and a single games table instead of one table per player.

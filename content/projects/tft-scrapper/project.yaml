@@ -1,0 +1,20 @@
+name: TFT Augment Scraper
+repository: TrAdrienGit/TFT_Tactic_Tools_Augment_Data_Web_Scrapper
+visibility: public
+linked: true
+rank: standard
+order: 31
+from: 2023-08
+to: 2023-08
+languages: ["C#"]
+frameworks: [.NET]
+domains: [data, tool]
+demo: { kind: rebuilt }
+field: { ground: "#bfe3e0", ink: "#06302e" }
+fanProject: true
+syncedCommit: a06eeb51f175c126a6090d84c5fdb58361547da7
+cover:
+  file: cover.webp
+  alt:
+    fr: À gauche une page de classement inventée, à droite le programme qui en extrait les parties et calcule les moyennes
+    en: An invented leaderboard page on the left, and on the right the program extracting its games and computing averages

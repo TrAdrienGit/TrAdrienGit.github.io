@@ -24,8 +24,7 @@ Les moyennes sont recalculées à chaque filtre (parties classées, champion), e
 - Survolez la courbe ou la liste : les deux se répondent. Les flèches du clavier marchent aussi.
 - « Exporter » télécharge un vrai fichier CSV.
 
-## Ce que j'en retire
+## Bilan
 
-C'est mon projet le plus ancien encore en ligne, repris entre 2020 et 2023. J'y ai appris à travailler avec une API qui a ses
-propres règles, et à séparer l'appel externe, la base et le calcul. Aujourd'hui, j'utiliserais des requêtes préparées et une seule
-table de parties au lieu d'une table par joueur.
+Un projet repris entre 2020 et 2023, dans lequel l'appel à l'API, la base et le calcul sont séparés. À reprendre aujourd'hui :
+des requêtes préparées, et une seule table de parties au lieu d'une table par joueur.

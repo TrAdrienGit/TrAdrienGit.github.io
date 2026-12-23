@@ -82,7 +82,7 @@ bordure sur tout ; slogans. Une icône se dessine en SVG, d'un trait régulier.
 
 - `tagline` : ce que le projet permet, 110 caractères au plus. `short` : deux ou trois phrases, 40 à 420 caractères.
 - Texte long, environ 200 à 350 mots, avec trois ou quatre titres `##` parmi : le problème, comment ça marche, les choix
-  techniques, dans la démo (liste de ce qu'il faut essayer), ce que j'en retire. Adapter au projet, ne pas tout remplir.
+  techniques, dans la démo (liste de ce qu'il faut essayer), bilan. Pas de première personne ni de souvenir prêté : « le projet », « à reprendre ». Adapter au projet, ne pas tout remplir.
 - Écrit pour un recruteur technique : des faits vérifiables lus dans le dépôt (architecture, nombre de tests, volumes),
   des décisions et leurs raisons. Ni superlatif, ni promesse, ni fait inventé. Un petit projet se présente comme tel.
 - Phrases directes. Pas de « non seulement… mais aussi », pas de tiret long, pas de liste de trois adjectifs.

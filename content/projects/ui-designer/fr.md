@@ -31,7 +31,7 @@ C'est l'application elle-même, pas une imitation : seule la partie Electron est
 
 L'interface est en français et se prend en main sur un grand écran.
 
-## Ce que j'en retire
+## Bilan
 
-Séparer le domaine de l'affichage dès le début a payé deux fois : les règles de géométrie et d'export se testent sans
-fenêtre, et la version navigateur de cette page n'a demandé qu'un fichier.
+Séparer le domaine de l'affichage sert deux fois : les règles de géométrie et d'export se testent sans fenêtre, et la version
+navigateur de cette page n'a demandé qu'un fichier.

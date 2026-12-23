@@ -21,7 +21,7 @@ Preview and export therefore share the same code. The export draws every frame i
 ## Technical choices
 
 Every generated file carries a fingerprint of what produced it. Running the build again only redoes what changed, which
-matters when one picture costs tens of seconds of computing. The models run on my own machines.
+matters when one picture costs tens of seconds of computing. The models run locally.
 
 ## In the demo
 

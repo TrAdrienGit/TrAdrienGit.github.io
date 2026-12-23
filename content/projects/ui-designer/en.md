@@ -31,7 +31,7 @@ This is the application itself, not an imitation: only the Electron side is repl
 
 The interface is in French and is meant for a large screen.
 
-## What I learned
+## Summary
 
-Keeping the domain apart from the display from day one paid off twice: geometry and export rules are tested without a window,
-and the browser version on this page took a single file.
+Keeping the domain apart from the display pays twice: geometry and export rules are tested without a window, and the browser
+version on this page took a single file.

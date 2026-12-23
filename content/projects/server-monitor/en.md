@@ -34,7 +34,6 @@ The machine, its services and its figures are made up.
 - Stop the cloud, reboot or shut down the server.
 - Walk through the disk in the file browser.
 
-## What I learned
+## Summary
 
-This is a small personal tool, with no test suite in its repository. Most of the work went into what the page is not
-allowed to do.
+A small personal tool, with no test suite in its repository. Much of its code limits what the page is allowed to do.

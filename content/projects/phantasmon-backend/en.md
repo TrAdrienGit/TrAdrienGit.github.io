@@ -36,7 +36,7 @@ The repository holds about 18,000 lines of Java, close to 60 REST routes and 260
 
 The demo replays the rules in the browser. Players and creatures are made up.
 
-## What I learned
+## Summary
 
 The hard part is less the routes than the moments in between: a client that vanishes, two messages arriving together, a team
 changed during a negotiation. Reading the database again at the last moment settles most of those cases.

@@ -39,7 +39,7 @@ Le dépôt compte environ 18 000 lignes de Java, près de 60 routes REST et 260 
 
 La démo rejoue les règles dans le navigateur. Les joueurs et les créatures sont inventés.
 
-## Ce que j'en retire
+## Bilan
 
 La difficulté est moins dans les routes que dans les moments intermédiaires : un client qui disparaît, deux messages
 arrivés ensemble, une équipe modifiée pendant une négociation. Relire la base au dernier moment règle la plupart de ces cas.

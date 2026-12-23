@@ -22,7 +22,7 @@ L'aperçu et l'export partagent donc le même code. L'export dessine chaque imag
 ## Les choix techniques
 
 Chaque fichier généré porte une empreinte de ce qui l'a produit. Relancer la construction ne refait que ce qui a changé,
-ce qui compte quand une image coûte des dizaines de secondes de calcul. Les modèles tournent sur mes machines.
+ce qui compte quand une image coûte des dizaines de secondes de calcul. Les modèles tournent en local.
 
 ## Dans la démo
 

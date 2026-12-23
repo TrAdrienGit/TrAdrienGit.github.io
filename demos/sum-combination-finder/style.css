@@ -1,0 +1,77 @@
+.sc {
+  --sc-ground: #ffe14d; --sc-panel: #fff6c2; --sc-ink: #1d1900; --sc-soft: #574d00; --sc-faint: #d8c566; --sc-goal: #b3261e; --sc-field: #fffdf0;
+  --c0: #1d1900; --c1: #23509c; --c2: #8a2f62; --c3: #0d6150; --c4: #9a4300; --c5: #55369b; --c6: #7a1d1d; --sc-on-rod: #fffdf0;
+  display: grid; grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr); height: 100%; min-height: 40rem;
+  background: var(--sc-ground); color: var(--sc-ink); font-size: 1rem;
+}
+[data-theme='dark'] .sc {
+  --sc-ground: #1d1900; --sc-panel: #2a2503; --sc-ink: #ffe88a; --sc-soft: #cdbd66; --sc-faint: #56490a; --sc-goal: #ff7a6b; --sc-field: #38310a;
+  --c0: #ffe14d; --c1: #8fb8ff; --c2: #f7a1cc; --c3: #71d8bd; --c4: #ffac6b; --c5: #c3a9ff; --c6: #ff9d9d; --sc-on-rod: #1d1900;
+}
+.sc button, .sc select, .sc input[type='number'] { min-height: 2.75rem; border: 0; border-radius: 4px; background: var(--sc-field); color: var(--sc-ink); font: inherit; }
+.sc button { padding: 0 1.1rem; font-weight: 650; cursor: pointer; }
+.sc button:hover:not(:disabled) { outline: 2px solid var(--sc-ink); outline-offset: -2px; }
+.sc button:disabled { opacity: .5; cursor: default; }
+.sc select { padding: 0 .6rem; }
+.sc :focus-visible { outline: 3px solid var(--sc-goal); outline-offset: 2px; }
+.sc h2 { font-size: 1rem; font-weight: 650; margin: 1.2rem 0 .5rem; }
+
+.sc aside { display: flex; flex-direction: column; min-height: 0; padding: 1.4rem; background: var(--sc-panel); }
+.sc .target { display: grid; gap: .3rem; font-weight: 650; }
+.sc .target input { width: 100%; padding: 0 .8rem; font-size: 2.6rem; height: 4.4rem; font-weight: 850; font-stretch: 112%; letter-spacing: -.03em; }
+.list { list-style: none; margin: 0; padding: 3px; overflow-y: auto; min-height: 0; display: grid; gap: .35rem; align-content: start; }
+.list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 2.75rem; align-items: center; gap: .6rem; }
+.list input { width: 100%; padding: 0 .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.list .bar { height: 1rem; }
+.list .bar i { display: block; height: 100%; border-radius: 3px; background: var(--sc-faint); transition: width .2s; }
+.list li.in input { background: var(--c); color: var(--sc-on-rod); }
+.list li.in .bar i { background: var(--c); }
+.sc .x { padding: 0; background: none; font-size: 1.3rem; }
+.listacts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+.bench { display: grid; grid-template-rows: auto auto auto minmax(12rem, 1fr) auto; gap: 1.3rem; padding: 1.4rem clamp(1rem, 3vw, 2.6rem); min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.controls label { display: flex; align-items: center; gap: .6rem; margin-left: auto; font-weight: 600; }
+.sc .controls .go { background: var(--sc-ink); color: var(--sc-ground); min-width: 9.5rem; }
+.now { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 2rem; }
+.attempt { font-weight: 650; font-variant-numeric: tabular-nums; }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+.total strong { font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 870; font-stretch: 115%; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.gap { font-size: 1.2rem; font-weight: 600; color: var(--sc-soft); }
+.gap.over { color: var(--sc-goal); }
+.gap.exact { color: var(--sc-ground); background: var(--sc-ink); padding: .1rem .6rem; border-radius: 4px; }
+.note { max-width: 24rem; color: var(--sc-soft); line-height: 1.4; }
+
+.ruler { position: relative; display: grid; gap: 4px; padding-bottom: 1.6rem; }
+.goal { height: 2.1rem; display: flex; align-items: center; padding: 0 .7rem; background: var(--sc-ink); color: var(--sc-ground); border-radius: 4px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.rods { display: flex; height: 3.6rem; }
+.rods p { align-self: center; color: var(--sc-soft); }
+.rod { container-type: inline-size; display: grid; place-items: center; min-width: 2px; background: var(--c); color: var(--sc-on-rod); border-radius: 4px; box-shadow: inset -2px 0 var(--sc-ground); font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+@container (max-width: 2.9rem) { .rod span { display: none; } }
+.mark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--sc-goal); pointer-events: none; }
+.mark span { position: absolute; bottom: 0; left: 50%; translate: -50% 0; padding: 0 .3rem; background: var(--sc-ground); color: var(--sc-goal); font-weight: 750; font-size: .95rem; white-space: nowrap; }
+.ruler.exact .rod { box-shadow: inset -2px 0 var(--sc-ground), inset 0 0 0 3px var(--sc-ink); }
+
+.sc figure { margin: 0; display: grid; grid-template-rows: auto minmax(7rem, 1fr) auto auto; gap: .5rem; min-height: 0; }
+.sc figcaption { color: var(--sc-soft); }
+.map { position: relative; min-height: 0; }
+.map canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.axis { display: grid; gap: .1rem; font-size: .85rem; color: var(--sc-soft); }
+.sizes { position: relative; height: 1.3rem; grid-row: 1; }
+.sizes b { position: absolute; top: 0; height: 100%; border-top: 2px solid var(--sc-ink); text-align: center; color: var(--sc-ink); font-weight: 650; box-shadow: inset 1px 0 var(--sc-ink); overflow: hidden; }
+.sc input[type='range'] { width: 100%; accent-color: var(--sc-ink); min-height: 2rem; }
+
+.end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 1rem 2rem; align-items: end; }
+.verdict { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+.out span { font-size: .9rem; color: var(--sc-soft); }
+.out pre { margin: .3rem 0 0; padding: .7rem .9rem; min-height: 4.2rem; border-radius: 4px; background: var(--sc-field); font: 600 .95rem/1.45 var(--font); font-variant-numeric: tabular-nums; white-space: pre-wrap; }
+
+@media (max-width: 800px) {
+  .sc { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100%; }
+  .sc .bench { order: -1; grid-template-rows: none; padding: 1rem; gap: 1rem; }
+  .sc aside { padding: 1rem; }
+  .sc figure { grid-template-rows: auto 9rem auto auto; }
+  .controls label { margin-left: 0; }
+  .end { grid-template-columns: minmax(0, 1fr); }
+  .sc input[type='range'] { min-height: 2.75rem; }
+}

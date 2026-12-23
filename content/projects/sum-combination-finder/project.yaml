@@ -1,0 +1,19 @@
+name: Sum Combination Finder
+repository: TrAdrienGit/sum_combination_finder
+visibility: public
+linked: true
+rank: standard
+order: 34
+from: 2025-01
+to: 2025-01
+languages: [Python]
+frameworks: []
+domains: [script]
+demo: { kind: rebuilt }
+field: { ground: "#ffe14d", ink: "#1d1900" }
+syncedCommit: 6041393a0c5b6df8d54ec10ea36b30e28a057eb4
+cover:
+  file: cover.webp
+  alt:
+    fr: Recherche d'une combinaison, avec des réglettes qui s'ajoutent jusqu'à la cible et la carte de tous les essais
+    en: Search for a combination, with rods adding up to the target and the map of every try

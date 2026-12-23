@@ -1,0 +1,20 @@
+name: OptiFrame
+repository: TrAdrienGit/OptiFrame
+visibility: public
+linked: true
+rank: standard
+order: 21
+from: 2021-12
+to: 2024-12
+languages: [C++, Python]
+frameworks: [cpr, nlohmann/json]
+domains: [data, tool]
+demo: { kind: rebuilt }
+field: { ground: "#b8e04a", ink: "#16210a" }
+fanProject: true
+syncedCommit: 3968b9f96434a0ccf2982098625a913f7507f46d
+cover:
+  file: cover.webp
+  alt:
+    fr: Comparaison de deux équipements d'une arme, avec les dégâts par seconde et le détail de chaque étape du calcul
+    en: Comparison of two weapon setups, with damage per second and the detail of each step of the calculation
