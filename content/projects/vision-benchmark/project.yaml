@@ -1,0 +1,18 @@
+name: Vision Benchmark
+origin: internship
+visibility: private
+linked: false
+rank: standard
+order: 10
+from: 2026-09
+to: 2026-10
+languages: [Python, JavaScript, SQL]
+frameworks: [Flask, FastAPI, MySQL, Snowflake]
+domains: [data, back-end, front-end]
+demo: { kind: rebuilt }
+field: { ground: "#ffb26b", ink: "#2b1400" }
+cover:
+  file: cover.webp
+  alt:
+    fr: Banc de mesure avec un rayon dessiné, les boîtes détectées, le tableau des trois modèles fictifs et leurs courbes précision-rappel
+    en: Benchmark screen with a drawn shelf, the detected boxes, the table of three made-up models and their precision-recall curves

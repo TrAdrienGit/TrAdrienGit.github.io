@@ -4,6 +4,7 @@ import { marked } from 'marked';
 import sharp from 'sharp';
 import { parse } from 'yaml';
 import type { ZodType } from 'zod';
+import { keepSpaces } from '@/bll/typography';
 import type { Cv, Profile } from '@/bo/profile';
 import { LANGS, type Media, type Project, type ProjectText } from '@/bo/project';
 import { cvSchema, profileSchema, projectSchema, textSchema } from './schema';
@@ -34,7 +35,7 @@ function readText(file: string): ProjectText {
   if (!parts) throw new ContentError(`${file} must start with a front matter block (tagline, short)`);
   const front = check(textSchema, parse(parts[1]), file);
   if (parts[2].trim().length < 200) throw new ContentError(`${file}: the long description is too short`);
-  return { ...front, body: marked.parse(parts[2], { async: false }) };
+  return { tagline: keepSpaces(front.tagline), short: keepSpaces(front.short), body: keepSpaces(marked.parse(parts[2], { async: false })) };
 }
 
 type RawMedia = { file: string; alt: Media['alt']; still?: string };

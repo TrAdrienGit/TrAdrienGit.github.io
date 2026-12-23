@@ -1,0 +1,82 @@
+.ts {
+  --ts-ground: #c5cbe9; --ts-ink: #12183a; --ts-window: #fbfbff; --ts-bar: #12183a; --ts-bar-ink: #eef0ff; --ts-dim: #4a5178; --ts-line: #d5d9ef; --ts-soft: #e9ebf8;
+  --ts-wire: #12183a; --ts-up: #12183a; --ts-down: #9a3412; --ts-error: #a81c1c; --ts-grass: #00ff00;
+  display: grid; height: 100%; min-height: 46rem; padding: 1rem; gap: 0 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(12rem, 1fr) auto;
+  background: var(--ts-ground); color: var(--ts-ink);
+}
+[data-theme='dark'] .ts {
+  --ts-ground: #0d1230; --ts-ink: #e6e9ff; --ts-window: #171e45; --ts-bar: #c5cbe9; --ts-bar-ink: #12183a; --ts-dim: #aab1dc; --ts-line: #313a6b; --ts-soft: #222a57;
+  --ts-wire: #c5cbe9; --ts-up: #c5cbe9; --ts-down: #ffb08a; --ts-error: #ff9a9a;
+}
+.ts :focus-visible { outline-color: var(--ts-down); }
+.ts-window { display: flex; flex-direction: column; min-height: 0; background: var(--ts-window); border-radius: 6px; overflow: hidden; }
+.ts-window header { display: flex; align-items: center; gap: .8rem; min-height: 2.5rem; padding: 0 .8rem; background: var(--ts-bar); color: var(--ts-bar-ink); }
+.ts-window header h1, .ts-window header h2 { font-size: .95rem; font-weight: 720; margin-right: auto; white-space: nowrap; }
+.ts-state { font-size: .86rem; }
+.ts button { border: 0; border-radius: 4px; background: var(--ts-soft); }
+.ts button:hover:not(:disabled) { background: var(--ts-line); }
+.ts button:disabled { opacity: .45; }
+.ts .ts-primary { background: var(--ts-bar); color: var(--ts-bar-ink); font-weight: 700; min-height: 2.75rem; margin: .5rem .8rem; }
+.ts .ts-primary:hover { background: var(--ts-bar); filter: brightness(1.2); }
+.ts-out { margin: 0; flex: 1; min-height: 0; overflow: auto; padding: .6rem .8rem; font: inherit; font-size: .86rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ts-out .out { font-weight: 750; }
+.ts-out .error { color: var(--ts-error); font-weight: 700; }
+
+.ts-wirelog header span { font-size: .86rem; }
+.ts-log { flex: 1; min-height: 0; overflow: auto; padding: .2rem .8rem; font-size: .86rem; }
+.ts-log li { display: grid; grid-template-columns: 9.5rem 5rem minmax(0, 1fr); gap: .6rem; padding: .25rem 0; border-bottom: 1px solid var(--ts-line); align-items: baseline; }
+.ts-log b { text-align: right; font-variant-numeric: tabular-nums; }
+.ts-log code { font: inherit; color: var(--ts-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-log .poll { color: var(--ts-dim); }
+.ts-wirelog label { display: flex; align-items: center; gap: .5rem; padding: 0 .8rem; min-height: 2.75rem; font-size: .86rem; cursor: pointer; }
+.ts-wirelog input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ts-down); }
+
+.ts-clients { grid-column: 1 / -1; display: flex; gap: 1rem; min-height: 0; align-items: stretch; }
+.ts-col { flex: 1 1 0; display: flex; flex-direction: column; }
+.ts-col > .ts-window { height: 25.5rem; }
+.ts-wire { position: relative; height: 4.6rem; flex: none; }
+.ts-wire::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ts-wire); }
+.ts-packet { position: absolute; left: 50%; top: 0; z-index: 1; padding: .1rem .55rem; border-radius: 3px; background: var(--ts-up); color: var(--ts-ground); font-size: .8rem; font-weight: 750; white-space: nowrap; }
+.ts-packet::after { content: ' ↑'; }
+.ts-packet.down { background: var(--ts-down); }
+.ts-packet.down::after { content: ' ↓'; }
+.ts-packet.poll { font-weight: 500; font-size: .75rem; padding: 0 .35rem; opacity: .75; }
+
+.ts-add { flex: 0 0 11rem; align-items: center; }
+.ts-add .ts-wire::before { display: none; }
+.ts-add button { width: 100%; height: 25.5rem; font-weight: 700; background: none; }
+.ts-add button:hover:not(:disabled) { background: color-mix(in srgb, var(--ts-window) 55%, transparent); }
+.ts .ts-close { width: 2.4rem; height: 2.1rem; background: none; color: inherit; font-size: 1.4rem; line-height: 1; margin-right: -.5rem; }
+.ts .ts-close:hover { background: rgb(128 128 128 / .3); }
+.ts form { display: flex; align-items: center; gap: .4rem; padding: .4rem .6rem; border-top: 1px solid var(--ts-line); }
+.ts form > span { font-weight: 800; }
+.ts form input { flex: 1; min-height: 2.5rem; border: 0; border-radius: 4px; padding: 0 .6rem; background: var(--ts-soft); }
+.ts form button { min-height: 2.5rem; padding: 0 .9rem; font-weight: 700; background: var(--ts-bar); color: var(--ts-bar-ink); }
+.ts form button:hover:not(:disabled) { background: var(--ts-bar); filter: brightness(1.2); }
+.ts-chips { display: flex; flex-wrap: wrap; gap: .25rem; padding: 0 .6rem .4rem; }
+.ts-chips button { min-height: 1.9rem; padding: 0 .5rem; font-size: .8rem; }
+.ts-buffer { padding: .3rem .8rem; font-size: .8rem; color: var(--ts-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-top: 1px solid var(--ts-line); }
+.ts-buffer.full { background: var(--ts-down); color: var(--ts-ground); font-weight: 700; }
+.ts-note { min-height: 2.9rem; padding: .25rem .8rem .4rem; font-size: .82rem; line-height: 1.35; color: var(--ts-dim); }
+
+.ts-listener .ts-grid { display: grid; grid-template-columns: repeat(5, 1fr); width: min(100% - 1.2rem, 16rem); aspect-ratio: 1; margin: .6rem auto; background: #000; }
+.ts-grid i { background: #000; transition: background-color .25s; }
+.ts-grid i.grass { background: var(--ts-grass); }
+
+@media (max-width: 900px) {
+  .ts { grid-template-columns: minmax(0, 1fr); grid-template-rows: 19rem 17rem auto; height: auto; gap: 1rem 0; padding: .7rem; }
+  .ts-clients { flex-direction: column; gap: 0; }
+  .ts-col { flex: none; }
+  .ts-wire { height: 3rem; }
+  .ts-col > .ts-window { height: auto; }
+  .ts-col .ts-out { flex: none; height: 11rem; }
+  .ts-add { flex: none; }
+  .ts-add .ts-wire { display: none; }
+  .ts-add button { height: 3rem; margin-top: 1rem; background: var(--ts-window); }
+  .ts-chips button, .ts form input, .ts form button, .ts .ts-close { min-height: 2.75rem; }
+  .ts-chips button { min-width: 2.75rem; }
+  .ts-log li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ts-log code { grid-column: 1 / -1; }
+}
+.ts-table { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; row-gap: .5rem; margin: .3rem 0 .6rem; }

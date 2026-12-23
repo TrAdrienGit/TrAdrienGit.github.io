@@ -1,0 +1,19 @@
+name: Training-server-client
+repository: TrAdrienGit/Training-server-client-python
+visibility: public
+linked: true
+rank: standard
+order: 29
+from: 2020-08
+to: 2020-08
+languages: [Python]
+frameworks: [Pygame]
+domains: [back-end, script]
+demo: { kind: rebuilt }
+field: { ground: "#c5cbe9", ink: "#12183a" }
+syncedCommit: 08539d3f4bd66cb398e07152fa6541281a113a68
+cover:
+  file: cover.webp
+  alt:
+    fr: La console du serveur, les octets qui passent sur le fil, deux clients et la fenêtre qui dessine la carte
+    en: The server console, the bytes on the wire, two clients and the window drawing the map

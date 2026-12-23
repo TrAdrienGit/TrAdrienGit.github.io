@@ -1,10 +1,12 @@
+import { keepSpaces } from '@/bll/typography';
+
 type Child = Node | string | number | false | null | undefined | Child[];
 type Props = Record<string, unknown> & { class?: string; style?: string };
 
 function append(parent: Element, children: Child[]) {
   for (const child of children) {
     if (Array.isArray(child)) append(parent, child);
-    else if (child !== false && child !== null && child !== undefined) parent.append(child instanceof Node ? child : String(child));
+    else if (child !== false && child !== null && child !== undefined) parent.append(child instanceof Node ? child : keepSpaces(String(child)));
   }
 }
 

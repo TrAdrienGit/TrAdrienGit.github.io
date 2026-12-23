@@ -1,0 +1,19 @@
+name: Grille-Ligne
+repository: TrAdrienGit/Grille-Ligne
+visibility: public
+linked: true
+rank: standard
+order: 30
+from: 2020-03
+to: 2020-03
+languages: [C++]
+frameworks: [OpenGL, GLFW]
+domains: [script]
+demo: { kind: rebuilt }
+field: { ground: "#f26a8d", ink: "#2b0512" }
+syncedCommit: f18eafc42f76a695fc4ce091f17f64a63301745e
+cover:
+  file: cover.webp
+  alt:
+    fr: Grille de cases blanches bordée de cyan, avec une ligne de cases rouges entre deux cases vertes et le détail du calcul
+    en: Grid of white cells edged in cyan, with a line of red cells between two green ones and the detail of the computation

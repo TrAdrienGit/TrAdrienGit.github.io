@@ -1,0 +1,20 @@
+name: Vitrine_API-REST
+repository: TrAdrienGit/Vitrine_API-REST
+visibility: public
+linked: true
+rank: standard
+order: 27
+from: 2026-06
+to: 2026-06
+languages: [JavaScript]
+frameworks: [Node.js, Express, Mongoose, MongoDB]
+domains: [back-end]
+demo: { kind: rebuilt }
+field: { ground: "#d7e3f4", ink: "#0e2038" }
+fanProject: false
+syncedCommit: f18fc12a2e3e9ae52c14d64fad4d47f64ffa5312
+cover:
+  file: cover.webp
+  alt:
+    fr: Client d'API avec la liste des routes, la requête, la réponse en JSON et le contenu des deux collections
+    en: API client with the route list, the request, the JSON response and the content of both collections

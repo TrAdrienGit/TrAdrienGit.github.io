@@ -1,0 +1,25 @@
+name: Vitrine
+repository: TrAdrienGit/Vitrine
+visibility: public
+linked: true
+rank: standard
+order: 26
+from: 2026-06
+to: 2026-06
+languages: [TypeScript, HTML, CSS]
+frameworks: [Angular, Tailwind CSS, RxJS]
+domains: [front-end]
+demo: { kind: rebuilt }
+field: { ground: "#f3c9b5", ink: "#2a120a" }
+fanProject: false
+syncedCommit: 7f1618896b91c5624fc6dc14dcc66073fa8cb490
+cover:
+  file: cover.webp
+  alt:
+    fr: Accueil de Project Hub, avec les portraits illustrés des trois membres d'une équipe inventée
+    en: Project Hub home page, with the illustrated portraits of the three members of a made-up team
+media:
+  - file: model.webp
+    alt:
+      fr: Page d'un projet avec, à droite, le modèle de données dont les blocs la composent
+      en: A project page with, on the right, the data model whose blocks make it up

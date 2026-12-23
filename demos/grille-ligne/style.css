@@ -1,0 +1,66 @@
+.gl {
+  --gl-ground: #f26a8d; --gl-ink: #2b0512; --gl-panel: #fff6f8; --gl-dim: #6e3a4a; --gl-line: #f0d3da; --gl-on: #ffd5de;
+  display: grid; min-height: 100%; grid-template-columns: minmax(0, 1fr) 23rem; gap: 1rem; padding: 1rem;
+  background: var(--gl-ground); color: var(--gl-ink); font-variant-numeric: tabular-nums;
+}
+[data-theme='dark'] .gl { --gl-ground: #2b0512; --gl-ink: #ffe6ec; --gl-panel: #42101f; --gl-dim: #e3adbc; --gl-line: #642436; --gl-on: #6b2038; }
+.gl :focus-visible { outline-color: var(--gl-ink); }
+.gl h2 { font-size: 1.02rem; font-weight: 760; }
+.gl button { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 4px; background: var(--gl-panel); font-weight: 650; }
+.gl button:hover:not(:disabled) { background: var(--gl-on); }
+.gl button:disabled { opacity: .5; }
+.gl .gl-strong { background: #2b0512; color: #fff; }
+.gl .gl-strong:hover { background: #56142a; }
+[data-theme='dark'] .gl .gl-strong { background: #f26a8d; color: #2b0512; }
+
+.gl-main { display: grid; gap: .8rem; align-content: start; }
+.gl-window { border-radius: 6px; overflow: hidden; background: #000; }
+.gl-window header { display: flex; align-items: baseline; justify-content: space-between; padding: .5rem .8rem; background: var(--gl-panel); }
+.gl-window h1 { font-size: 1.35rem; font-weight: 840; font-stretch: 118%; letter-spacing: -.02em; }
+.gl-window header span { font-size: .86rem; color: var(--gl-dim); }
+.gl-window canvas { width: 100%; aspect-ratio: 1276 / 715; cursor: crosshair; touch-action: none; }
+.gl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.gl-tools p { margin-right: auto; font-weight: 700; }
+.gl-tools label { display: flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 .4rem; cursor: pointer; }
+.gl-tools input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--gl-ink); }
+.gl-constant { display: grid; grid-template-columns: 16rem minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; padding: .9rem 1rem; border-radius: 6px; background: var(--gl-panel); font-size: .92rem; line-height: 1.4; }
+.gl-constant > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; align-content: start; }
+.gl-constant label { font-size: .82rem; color: var(--gl-dim); }
+.gl-constant strong { font-size: 1.8rem; font-weight: 820; line-height: 1; }
+.gl-constant input { width: 100%; margin: 0; height: 2rem; accent-color: var(--gl-ink); }
+.gl-constant button { background: var(--gl-on); }
+.gl-verdict { font-weight: 760; margin-top: .5rem; }
+
+.gl-side { display: flex; flex-direction: column; gap: .8rem; min-height: 0; padding: .9rem; border-radius: 6px; background: var(--gl-panel); }
+.gl-points { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.gl fieldset { display: grid; gap: .35rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.gl legend { padding: 0; margin-bottom: .3rem; font-weight: 760; }
+.gl fieldset label { display: flex; align-items: center; gap: .5rem; }
+.gl fieldset input { flex: 1; width: 100%; min-height: 2.5rem; padding: 0 .5rem; border: 1px solid var(--gl-line); border-radius: 4px; background: transparent; }
+.gl fieldset span { font-size: .84rem; color: var(--gl-dim); }
+.gl figure { display: grid; gap: .35rem; }
+.gl figure svg { width: 100%; aspect-ratio: 3 / 2; border-radius: 4px; }
+.gl figcaption { font-size: .84rem; color: var(--gl-dim); line-height: 1.35; }
+.gl-table { flex: 1 1 8rem; min-height: 9rem; max-height: 17rem; overflow: auto; position: relative; }
+.gl table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.gl th { position: sticky; top: 0; background: var(--gl-panel); font-size: .8rem; color: var(--gl-dim); font-weight: 600; }
+.gl th, .gl td { padding: .2rem .4rem; text-align: right; border-bottom: 1px solid var(--gl-line); }
+.gl tr.on td { background: var(--gl-on); font-weight: 760; }
+
+@media (max-width: 1150px) {
+  .gl-constant { grid-template-columns: 1fr 1fr; }
+  .gl-constant > p { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .gl { grid-template-columns: minmax(0, 1fr); padding: .6rem; }
+  .gl-constant { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .gl-tools p { width: 100%; }
+  .gl-tools button { flex: 1 1 8rem; padding: 0 .5rem; }
+  .gl fieldset input { min-height: 2.75rem; }
+}
+.gl { align-content: start; }
+.gl-window { justify-self: center; width: 100%; max-width: max(36rem, calc((100vh - 19rem) * 1.785)); }
+.gl .gl-constant button { min-height: 2.25rem; }
+@media (max-width: 860px) {
+  .gl .gl-constant button { min-height: 2.75rem; }
+}
