@@ -1,0 +1,20 @@
+name: Phantasmon-Events
+repository: TrAdrienGit/Phantasmon-Events
+visibility: public
+linked: true
+rank: featured
+order: 4
+from: 2026-10
+to: 2026-12
+languages: [Java, SQL]
+frameworks: [Fabric, Cobblemon, Mixin, Spring Boot, PostgreSQL, Flyway, WebSocket, JUnit, Testcontainers]
+domains: [game, back-end]
+demo: { kind: rebuilt }
+field: { ground: "#123d2a", ink: "#e3f7d4" }
+fanProject: true
+syncedCommit: 7a7c3caef7981aaa890a756af63753db03a8ac5b
+cover:
+  file: cover.webp
+  alt:
+    fr: Le jeu de trahison, avec trois portes à deux couleurs et les neuf bracelets des joueurs
+    en: The betrayal game, with three two-coloured doors and the nine players' bracelets

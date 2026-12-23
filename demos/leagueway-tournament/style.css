@@ -1,0 +1,87 @@
+/* A registration sheet: navy and cream, one vermilion for the state in force. */
+.lw {
+  --paper: #f3e9c9; --row: #fbf6e3; --ink: #101c3d; --ink-2: #48527a; --line: #c9bd93; --mark: #b23a22; --mark-ink: #fff;
+  --head: #101c3d; --head-ink: #f3e9c9; --log: #e8dcb4; --error: #9a2a14; --good: #215c2c;
+  height: 100%; min-height: 36rem; display: grid; grid-template: 'head head' auto 'main log' minmax(0, 1fr) / minmax(0, 1fr) minmax(18rem, 24rem);
+  background: var(--paper); color: var(--ink); container-type: inline-size; overflow: auto;
+}
+[data-theme='dark'] .lw {
+  --paper: #101c3d; --row: #1a2852; --ink: #f3e9c9; --ink-2: #b7b9c9; --line: #3a4975; --mark: #f0785c; --mark-ink: #1b0b06;
+  --head: #080f26; --log: #0b142f; --error: #ff9c86; --good: #9ad8a0;
+}
+:where(.lw) :where(h1, h2, h3, p, ul, ol) { margin: 0; padding: 0; }
+:where(.lw) :where(ul, ol) { list-style: none; }
+.lw button, .lw input { min-height: 2.75rem; border: 2px solid transparent; border-radius: 3px; font: inherit; color: inherit; }
+.lw button { padding: 0 1rem; background: none; border-color: currentColor; font-weight: 700; cursor: pointer; }
+.lw input { padding: 0 .8rem; background: var(--row); border-color: var(--line); color: var(--ink); min-width: 0; }
+.lw :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.lw code { font-family: var(--font); font-stretch: 80%; letter-spacing: .01em; font-size: .86rem; overflow-wrap: anywhere; }
+
+.lw > header { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.6rem; padding: .8rem 1.6rem; background: var(--head); color: var(--head-ink); }
+.lw h1 { font-size: 1.45rem; font-weight: 880; font-stretch: 70%; text-transform: uppercase; }
+.tabs { display: flex; flex-wrap: wrap; gap: .3rem; margin-right: auto; }
+.lw .tabs button { border-color: #4a5986; }
+.lw .tabs [aria-pressed='true'] { background: var(--head-ink); border-color: var(--head-ink); color: #101c3d; }
+.lw > header form { display: flex; gap: .4rem; }
+.lw > header input { background: #1a2852; border-color: #4a5986; color: var(--head-ink); }
+.lw > header input::placeholder { color: #b7b9c9; }
+
+.lw main { grid-area: main; overflow: auto; padding: 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.name h2 { font-size: clamp(2.4rem, 6cqw, 4.4rem); font-weight: 900; font-stretch: 66%; line-height: .98; text-transform: uppercase; overflow-wrap: anywhere; }
+.name .id { color: var(--ink-2); }
+.states { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.lw .states button { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; padding: .7rem .6rem; border: 0; border-radius: 0; text-align: left; line-height: 1.15; transition: background-color .25s, color .25s; }
+.lw .states button + button { border-inline-start: 1px solid var(--line); }
+.lw .states button:hover { background: var(--row); }
+.lw .states [aria-pressed='true'] { background: var(--mark); color: var(--mark-ink); }
+.states code { font-size: .8rem !important; font-stretch: 66% !important; }
+.lw .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.lw main h3 { font-size: 1.4rem; font-weight: 850; font-stretch: 80%; }
+.head form { display: flex; gap: .4rem; }
+.lw .primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.rule { margin: .5rem 0 .8rem; color: var(--ink-2); }
+.rule.shut { color: var(--error); font-weight: 750; }
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); column-gap: 1.5rem; }
+.roster li { display: flex; align-items: center; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.roster .emblem { width: 2.6rem; height: 2.6rem; border-radius: 3px; flex: none; }
+.roster div { display: flex; flex-direction: column; margin-right: auto; min-width: 0; line-height: 1.25; }
+.roster strong { font-size: 1.1rem; overflow-wrap: anywhere; }
+.roster code { color: var(--ink-2); }
+.lw .roster button { border-color: var(--line); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.lw .roster button:hover { border-color: var(--ink); }
+.roster .empty { color: var(--ink-2); }
+.roster .new { animation: lw-in .35s cubic-bezier(.2, .8, .3, 1); }
+@keyframes lw-in { from { translate: 0 -.8rem; opacity: 0; } }
+
+.lw aside { grid-area: log; display: flex; flex-direction: column; gap: .8rem; min-height: 0; padding: 1.2rem; background: var(--log); }
+.lw aside h3 { font-size: 1.05rem; font-weight: 800; }
+.lw aside .head button { border: 0; font-weight: 600; text-decoration: underline; }
+.log { flex: 1; min-height: 8rem; overflow: auto; display: flex; flex-direction: column; }
+.log li { display: flex; flex-direction: column; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.log code { font-size: .95rem; font-weight: 700; }
+.log span { color: var(--good); font-size: .9rem; overflow-wrap: anywhere; }
+.log .failed span { color: var(--error); font-weight: 750; }
+.lw aside p { color: var(--ink-2); font-size: .9rem; }
+
+@container (max-width: 62rem) {
+  .states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lw .states button:nth-child(4) { border-inline-start: 0; }
+  .lw .states button:nth-child(n + 4) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 46rem) {
+  .lw { display: block; }
+  .lw > header { padding: .7rem .8rem; }
+  .tabs { width: 100%; }
+  .lw > header form, .head form { width: 100%; }
+  .lw > header input, .head input { flex: 1; }
+  .lw main { overflow: visible; padding: 1.1rem .8rem; }
+  .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lw .states button:nth-child(n) { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .lw .states button:nth-child(even) { border-inline-start: 1px solid var(--line); }
+  .lw .states button:nth-child(-n + 2) { border-top: 0; }
+  .roster { grid-template-columns: minmax(0, 1fr); }
+  .log { max-height: 16rem; flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lw * { animation: none !important; transition: none !important; }
+}

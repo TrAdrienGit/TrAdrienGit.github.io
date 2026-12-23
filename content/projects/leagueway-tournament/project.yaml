@@ -1,0 +1,20 @@
+name: LeagueWay-Tournament
+repository: TrAdrienGit/LeagueWay-Tournament
+visibility: public
+linked: true
+rank: standard
+order: 20
+from: 2026-04
+to: 2026-07
+languages: [Java]
+frameworks: [Fabric, Gradle, JUnit]
+domains: [back-end, game]
+demo: { kind: rebuilt }
+field: { ground: "#101c3d", ink: "#f3e9c9" }
+fanProject: true
+syncedCommit: 52a28721899ce5da70a461dcaa9fb921fe671c57
+cover:
+  file: cover.webp
+  alt:
+    fr: Fiche d'un tournoi avec ses états, ses joueurs inscrits et le journal des appels au service
+    en: Sheet of a tournament with its states, registered players and the log of service calls
