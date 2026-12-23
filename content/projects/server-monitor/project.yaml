@@ -1,0 +1,24 @@
+name: server-monitor
+repository: TrAdrienGit/server-monitor
+visibility: private
+linked: false
+rank: featured
+order: 7
+from: 2026-11
+to: 2026-12
+languages: [Python, JavaScript, Shell, PowerShell]
+frameworks: [psutil, SQLite, systemd, Docker Compose, Tailscale]
+domains: [back-end, front-end, tool]
+demo: { kind: rebuilt }
+field: { ground: "#cdebc8", ink: "#0c2a17" }
+syncedCommit: 546688800eaf8dcbf1015f9de60e70e3af65e781
+cover:
+  file: cover.webp
+  alt:
+    fr: Tableau de bord du serveur, avec les courbes du processeur, de la mémoire et de la température et la liste des services à allumer
+    en: Server dashboard, with the processor, memory and temperature curves and the list of services to turn on
+media:
+  - file: files.webp
+    alt:
+      fr: Navigateur de fichiers, avec la liste des dossiers par taille et la carte du disque en rectangles
+      en: File browser, with folders listed by size and the disk drawn as a map of rectangles
