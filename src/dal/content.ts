@@ -10,6 +10,9 @@ import { cvSchema, profileSchema, projectSchema, textSchema } from './schema';
 
 const ROOT = resolve(process.cwd());
 
+// The cache keeps files open, and Windows then refuses to rewrite a picture.
+sharp.cache(false);
+
 export class ContentError extends Error {}
 
 function check<T>(schema: ZodType<T>, data: unknown, file: string): T {

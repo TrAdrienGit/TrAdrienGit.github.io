@@ -1,0 +1,25 @@
+name: Drap_Physique
+repository: TrAdrienGit/Drap_Physique
+visibility: public
+linked: true
+rank: featured
+order: 8
+from: 2025-08
+to: 2026-03
+languages: [C++, GLSL]
+frameworks: [OpenGL, OpenMP, GLFW, GLM]
+domains: [3d, tool]
+demo: { kind: rebuilt }
+field: { ground: "#e8dcc4", ink: "#1b1710" }
+syncedCommit: c6ff28e21e832fb757d18e9ceb030a0e590ba66e
+cover:
+  file: cover.webp
+  alt:
+    fr: Drap rouge garance posé en plis sur une sphère de bois, dans un atelier
+    en: Madder red cloth resting in folds over a wooden sphere, in a workshop
+media:
+  - file: drape.webp
+    still: drape-still.webp
+    alt:
+      fr: Le drap tombe à plat sur la sphère puis se plisse jusqu'au sol
+      en: The flat cloth falls on the sphere, then folds down to the floor
