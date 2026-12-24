@@ -118,8 +118,8 @@ function Show-Site([string]$current) {
 
 # Also follows a change already being made, for a window closed in the meantime.
 function Set-Site([string]$wanted) {
-  if ($wanted -eq 'open') { Show-State "Le site s'ouvre…" 'Ouverture…' 'Environ trois minutes. La fenêtre peut être fermée en attendant.' $wanted }
-  else { Show-State 'Le site se ferme…' 'Fermeture…' 'Environ une minute. La fenêtre peut être fermée en attendant.' $wanted }
+  if ($wanted -eq 'open') { Show-State "Le site s'ouvre…" 'Ouverture…' 'Une à trois minutes. La fenêtre peut être fermée.' $wanted }
+  else { Show-State 'Le site se ferme…' 'Fermeture…' 'Environ une minute. La fenêtre peut être fermée.' $wanted }
   Start-Online $wanted
 }
 

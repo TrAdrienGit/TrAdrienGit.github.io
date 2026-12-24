@@ -1,8 +1,8 @@
 # Plan du portfolio
 
 État : validé le 2026-12-23. Paliers 1 à 6 codés et testés automatiquement. Lancement des démos validé en local dans
-Firefox le 2026-12-23 ; textes, CV et contenu de chaque démo encore à valider. La mise en ligne (palier 7) attend un
-ordre explicite.
+Firefox le 2026-12-23 ; textes, CV et contenu de chaque démo encore à valider. Palier 7 : en ligne depuis le 2026-12-24
+sur https://tradriengit.github.io/, avec un bouton pour fermer et ouvrir le site, testé et à valider.
 
 ## But
 
