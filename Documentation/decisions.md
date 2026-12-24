@@ -9,3 +9,5 @@
 - **2026-12-23, démo du stage inventée.** Rien ne vient de l'entreprise, et la fiche le dit.
 - **2026-12-23, style de chaque démo inséré à son ouverture.** Importé dans la démo, il serait fusionné avec celui des autres à
   la construction.
+- **2026-12-24, le site en ligne se ferme et s'ouvre d'un bouton.** Fermé, il laisse une page d'attente plutôt qu'une erreur : un
+  lien déjà donné reste présentable.

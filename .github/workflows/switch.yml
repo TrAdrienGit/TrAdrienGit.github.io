@@ -1,0 +1,70 @@
+name: switch
+run-name: ${{ inputs.site }}
+
+# Opens or closes the site online. Sent by the window of site.cmd, by `npm run online`, or by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: What visitors see
+        type: choice
+        options: [open, closed]
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+# Shared with the publication of site.yml: one at a time, the last request wins.
+concurrency:
+  group: pages
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Without the tests, opening takes a few minutes less: only a version that passed them may be published.
+      - id: tested
+        if: inputs.site == 'open'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha=$(gh run list --workflow site.yml --event push --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // ""')
+          [ -n "$sha" ] || { echo "::error::No version has passed the tests yet."; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.tested.outputs.sha }}
+          persist-credentials: false
+
+      - if: inputs.site == 'closed'
+        run: |
+          mkdir -p dist/fonts
+          cp closed/index.html dist/index.html
+          cp closed/index.html dist/404.html
+          cp public/favicon.svg dist/
+          cp public/fonts/* dist/fonts/
+
+      - if: inputs.site == 'open'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - if: inputs.site == 'open'
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+          npm run build
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

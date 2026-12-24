@@ -1,10 +1,11 @@
-﻿# A window with one button, which opens the local site, then closes it. Started by site.cmd (Windows only).
-# Astro itself starts and stops the server, so a site started from a terminal is recognised too.
+﻿# A window with one button, which opens or closes the site online. Started by site.cmd (Windows only).
+# It only shows: tools/online.mjs asks GitHub for the change and says what visitors see.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $title = 'Site Portfolio'
+$address = (Get-Content "$root\package.json" -Raw -Encoding UTF8 | ConvertFrom-Json).homepage
 
-# The project may be on a removable drive: once the site is closed, nothing here may keep that drive busy.
+# The project may be on a removable drive: this window must not keep that drive busy.
 Set-Location $env:SystemRoot
 [Environment]::CurrentDirectory = $env:SystemRoot
 
@@ -47,8 +48,8 @@ $window = [Windows.Markup.XamlReader]::Parse(@'
   <StackPanel Margin="34,28,34,28">
     <TextBlock x:Name="state" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
     <TextBlock x:Name="detail" Margin="0,6,0,20" MinHeight="22" TextWrapping="Wrap" Foreground="#4A4E59"/>
-    <Button x:Name="toggle" Height="78" Margin="-5,0" FontSize="22" FontWeight="SemiBold" IsDefault="True"/>
-    <TextBlock Margin="0,18,0,0" FontSize="14" Foreground="#4A4E59" TextWrapping="Wrap" Text="Fermer cette fenêtre ferme aussi le site."/>
+    <Button x:Name="toggle" Height="78" Margin="-5,0" FontSize="22" FontWeight="SemiBold"/>
+    <TextBlock Margin="0,18,0,0" FontSize="14" Foreground="#4A4E59" TextWrapping="Wrap" Text="Fermer cette fenêtre ne change rien au site."/>
   </StackPanel>
 </Window>
 '@)
@@ -58,102 +59,92 @@ $state = $window.FindName('state')
 $detail = $window.FindName('detail')
 $toggle = $window.FindName('toggle')
 
-$script:site = $null    # What Astro wrote about the running server: pid, port, url.
-$script:task = $null    # The Astro command in progress.
-$script:opening = $false
+$script:task = $null    # The question or the change in progress, and what it will print.
+$script:answer = $null
+$script:target = $null  # The state asked for, or nothing for a simple question.
+$script:next = $null    # What the button does: 'open', 'closed', or 'status' to look again.
 
-function Get-Site {
-  try { $lock = Get-Content "$root\.astro\dev.json" -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return }
-  # The file outlives a server that was killed, and its number may since belong to another program.
-  $process = Get-Process -Id $lock.pid -ErrorAction SilentlyContinue
-  $listeners = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
-  if ($process -and $process.ProcessName -eq 'node' -and $listeners.Port -contains $lock.port) { $lock }
-}
-
-function Start-Astro([string]$command) {
-  $info = New-Object Diagnostics.ProcessStartInfo 'node', "`"$root\node_modules\astro\bin\astro.mjs`" $command"
-  $info.WorkingDirectory = $root
+function Start-Online([string]$command) {
+  $info = New-Object Diagnostics.ProcessStartInfo 'node', "`"$root\tools\online.mjs`" $command"
+  $info.WorkingDirectory = $env:SystemRoot
   $info.UseShellExecute = $false
   $info.CreateNoWindow = $true
-  [Diagnostics.Process]::Start($info)
+  $info.RedirectStandardOutput = $true
+  $info.StandardOutputEncoding = [Text.Encoding]::UTF8
+  $script:target = if ($command -eq 'status') { $null } else { $command }
+  try { $script:task = [Diagnostics.Process]::Start($info) } catch { return Show-Trouble 'node-missing' }
+  $script:answer = $script:task.StandardOutput.ReadToEndAsync()
+  $toggle.IsEnabled = $false
 }
 
-function Show-State([string]$message, [string]$label, [string]$explanation = '') {
+function Show-State([string]$message, [string]$label, [string]$explanation, [string]$next) {
   $state.Text = $message
-  $toggle.Content = $label
-  $toggle.IsEnabled = -not $script:task
   $detail.Text = $explanation
+  $toggle.Content = $label
+  $toggle.Background = if ($next -eq 'closed') { '#0F1013' } else { '#1A33D6' }
+  $toggle.IsEnabled = $true
+  $script:next = $next
 }
 
-function Show-Site {
-  $toggle.Background = if ($script:site) { '#0F1013' } else { '#1A33D6' }
-  if (-not $script:site) { return Show-State 'Le site est fermé' 'Ouvrir le site' "Il s'affichera dans le navigateur." }
-  Show-State 'Le site est ouvert' 'Fermer le site'
-  # The address stays at hand, for a tab closed too soon.
-  $link = New-Object Windows.Documents.Hyperlink (New-Object Windows.Documents.Run $script:site.url)
-  $link.Add_Click({ Start-Process $script:site.url })
-  $detail.Inlines.Clear()
-  $detail.Inlines.Add($link)
+function Add-Link([string]$text, [string]$url) {
+  $link = New-Object Windows.Documents.Hyperlink (New-Object Windows.Documents.Run $text)
+  $link.NavigateUri = $url
+  # A browser keeps a page for ten minutes: the number makes it ask for the current one.
+  $link.Add_Click({ param($sender) Start-Process "$($sender.NavigateUri)$(if ("$($sender.NavigateUri)" -eq $address) { "?v=$([DateTimeOffset]::Now.ToUnixTimeSeconds())" })" })
+  [void]$detail.Inlines.Add($link)
 }
 
-function Open-Site {
-  if (-not (Get-Command node -CommandType Application -ErrorAction SilentlyContinue)) {
-    return Show-State "Le site n'a pas démarré" 'Réessayer' "Node.js n'est pas installé sur cet ordinateur."
+function Show-Trouble([string]$code, [string]$link) {
+  $explanation = switch ($code) {
+    'no-network' { "Pas de réponse d'internet. Vérifier la connexion, puis réessayer." }
+    'gh-missing' { "L'outil GitHub (gh) n'est pas installé sur cet ordinateur." }
+    'gh-signed-out' { "L'outil GitHub n'est plus connecté. Dans PowerShell, lancer : gh auth login" }
+    'node-missing' { "Node.js n'est pas installé sur cet ordinateur." }
+    'too-long' { "GitHub met plus de temps que prévu. Réessayer dans quelques minutes. " }
+    'failed' { "GitHub n'a pas pu faire le changement : le site est resté comme avant. " }
+    default { "GitHub a refusé la demande. Réessayer dans un instant." }
   }
-  if (-not (Test-Path "$root\node_modules\astro")) {
-    return Show-State "Le site n'a pas démarré" 'Réessayer' 'Installation incomplète : lancer « npm install » dans le dossier du projet.'
-  }
-  $script:opening = $true
-  $script:task = Start-Astro 'dev --background'
-  Show-State 'Le site démarre…' 'Ouverture…'
+  Show-State "Ça n'a pas marché" 'Réessayer' $explanation $(if ($script:target) { $script:target } else { 'status' })
+  if ($link) { Add-Link 'Voir le détail' $link }
 }
 
-function Close-Site {
-  $script:opening = $false
-  $script:task = Start-Astro 'dev stop'
-  Show-State 'Le site se ferme…' 'Fermeture…'
+function Show-Site([string]$current) {
+  switch ($current) {
+    'open' { Show-State 'Le site est en ligne' 'Fermer le site' '' 'closed'; $detail.Inlines.Clear(); Add-Link ($address -replace '^https://|/$') $address }
+    'closed' { Show-State 'Le site est fermé' 'Ouvrir le site' "Une page d'attente est affichée à sa place." 'open' }
+    default { Show-State "Le site n'est pas publié" 'Ouvrir le site' "Rien n'est affiché à son adresse." 'open' }
+  }
+}
+
+# Also follows a change already being made, for a window closed in the meantime.
+function Set-Site([string]$wanted) {
+  if ($wanted -eq 'open') { Show-State "Le site s'ouvre…" 'Ouverture…' 'Environ trois minutes. La fenêtre peut être fermée en attendant.' $wanted }
+  else { Show-State 'Le site se ferme…' 'Fermeture…' 'Environ une minute. La fenêtre peut être fermée en attendant.' $wanted }
+  Start-Online $wanted
+}
+
+function Watch-Site {
+  Show-State 'Vérification…' 'Un instant…' "Ce que voient les visiteurs en ce moment." 'status'
+  Start-Online 'status'
 }
 
 function Complete-Task {
   $script:task = $null
-  $script:site = Get-Site
-  if ($script:opening -and -not $script:site) {
-    return Show-State "Le site n'a pas démarré" 'Réessayer' 'La raison est écrite dans le fichier .astro\dev.log du projet.'
-  }
-  Show-Site
-  if ($script:opening) { Start-Process $script:site.url }
-  elseif ($script:site) { $detail.Text = "Le site n'a pas pu être fermé. Réessayer dans un instant." }
+  try { $result = $script:answer.Result | ConvertFrom-Json } catch { $result = $null }
+  if (-not $result) { return Show-Trouble 'unknown' }
+  if ($result.error) { return Show-Trouble $result.error $result.link }
+  if ($result.going) { return Set-Site $result.going }
+  Show-Site $result.state
 }
 
-$toggle.Add_Click({ if ($script:site) { Close-Site } else { Open-Site } })
+$toggle.Add_Click({ if ($script:next -eq 'status') { Watch-Site } else { Set-Site $script:next } })
 
 $timer = New-Object Windows.Threading.DispatcherTimer
 $timer.Interval = [TimeSpan]::FromMilliseconds(300)
-$timer.Add_Tick({
-  if ($script:task) {
-    if ($script:task.HasExited) { Complete-Task }
-  } elseif ($script:site -and -not (Get-Process -Id $script:site.pid -ErrorAction SilentlyContinue)) {
-    $script:site = $null
-    Show-Site
-  }
-})
+$timer.Add_Tick({ if ($script:task -and $script:task.HasExited -and $script:answer.IsCompleted) { Complete-Task } })
 
-# The site may have been started or stopped elsewhere in the meantime.
-$window.Add_Activated({
-  if ($script:task) { return }
-  $found = Get-Site
-  if ($found.pid -ne $script:site.pid) { $script:site = $found; Show-Site }
-})
-$window.Add_Closing({
-  $timer.Stop()
-  $window.Hide()
-  if ($script:task) { [void]$script:task.WaitForExit(40000) }
-  if (Get-Site) { [void](Start-Astro 'dev stop').WaitForExit(15000) }
-})
-
-$script:site = Get-Site
-Show-Site
 $window.Add_ContentRendered({ [void]$window.Activate() })
+Watch-Site
 $timer.Start()
 [void]$window.ShowDialog()
 $mutex.ReleaseMutex()

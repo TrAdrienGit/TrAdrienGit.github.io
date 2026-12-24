@@ -14,8 +14,10 @@ npm run dev
 
 Le site s'ouvre sur `http://localhost:4321`.
 
-Sous Windows, un double-clic sur `site.cmd` ouvre une fenêtre avec un seul bouton : il ouvre le site dans le navigateur,
-puis le ferme. Fermer la fenêtre ferme aussi le site, et plus rien ne tourne depuis le dossier du projet.
+## Ouvrir et fermer le site en ligne
+
+Sous Windows, un double-clic sur `site.cmd` affiche l'état du site en ligne et un seul bouton pour le fermer ou l'ouvrir.
+Fermé, il laisse place à une page d'attente. Détails : `Documentation/development/deployment.md`.
 
 ## Commandes
 
@@ -29,6 +31,7 @@ puis le ferme. Fermer la fenêtre ferme aussi le site, et plus rien ne tourne de
 | `npm run capture -- <projet>` | images d'un projet, prises dans sa démo |
 | `npm run check:demo -- <projet>` | erreurs, débordements et accessibilité d'une démo |
 | `npm run check:firefox` | ouvre chaque démo depuis sa fiche, dans le Firefox installé |
+| `npm run online -- status` | état du site en ligne ; `open` l'ouvre, `closed` le ferme |
 | `npm run sync` | écarts entre les dépôts GitHub et les fiches |
 
 La documentation commence dans `Documentation/README.md`.

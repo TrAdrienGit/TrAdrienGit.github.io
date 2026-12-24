@@ -1,10 +1,10 @@
 name: site
 
+# Tests every push, then publishes it, unless the site is closed (switch.yml): opening it publishes the last tested version.
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,20 +32,31 @@ jobs:
       - run: npm run build
       - run: npm run test:e2e
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.event_name == 'push'
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
+    concurrency:
+      group: pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - id: live
+        env:
+          SITE: https://${{ github.repository_owner }}.github.io/
+        run: |
+          if curl -sL --retry 3 "$SITE?v=$GITHUB_RUN_ID" | grep -q 'name="site" content="closed"'; then
+            echo "closed=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::The site is closed: this version is tested, and will be published when the site opens."
+          fi
       - id: deployment
+        if: steps.live.outputs.closed != 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

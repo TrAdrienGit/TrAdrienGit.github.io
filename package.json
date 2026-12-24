@@ -2,6 +2,8 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://tradriengit.github.io/",
+  "repository": "TrAdrienGit/TrAdrienGit.github.io",
   "type": "module",
   "engines": {
     "node": ">=22.23.4"
@@ -11,6 +13,7 @@
     "build": "npm run cv && astro build && npm run leaks",
     "build:site": "astro build",
     "preview": "astro preview",
+    "online": "node tools/online.mjs",
     "check": "astro check",
     "originals": "node tools/build-originals.mjs",
     "cv": "node tools/build-cv.mjs",

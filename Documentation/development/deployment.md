@@ -13,7 +13,19 @@ Uniquement sur ordre explicite. Hébergement : GitHub Pages, dépôt public `TrA
 
 ## Ensuite
 
-`git push` sur `main` construit, teste et publie. Un test en échec bloque la publication.
+`git push` sur `main` construit, teste et publie (`.github/workflows/site.yml`). Un test en échec bloque la publication.
+Quand le site est fermé, la version est testée mais pas publiée : elle le sera à l'ouverture.
+
+## Ouvrir et fermer
+
+`site.cmd` (fenêtre avec un bouton) ou `npm run online -- open`, `closed`, `status`. Il faut `gh`, connecté au compte du
+dépôt. Sans ce PC : onglet Actions du dépôt sur GitHub, « switch », « Run workflow ».
+
+- `.github/workflows/switch.yml` fait le changement. Ouvrir publie la dernière version qui a passé les tests, sans les
+  relancer.
+- Fermé, chaque adresse affiche `closed/index.html`. Le dépôt, lui, reste public, coordonnées comprises.
+- L'état n'est écrit nulle part : c'est la page en ligne qui fait foi, par sa balise `<meta name="site">`.
+- Un navigateur garde une page dix minutes : une personne déjà venue peut voir l'ancien état pendant ce temps.
 
 ## Revenir en arrière
 
