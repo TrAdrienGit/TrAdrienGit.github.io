@@ -8,3 +8,10 @@ indent_size = 2
 insert_final_newline = true
 trim_trailing_whitespace = true
 max_line_length = 120
+
+# Windows PowerShell 5.1 misreads accents without the mark.
+[*.ps1]
+charset = utf-8-bom
+
+[*.cmd]
+end_of_line = crlf

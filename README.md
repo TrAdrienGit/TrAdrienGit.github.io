@@ -14,6 +14,9 @@ npm run dev
 
 Le site s'ouvre sur `http://localhost:4321`.
 
+Sous Windows, un double-clic sur `site.cmd` ouvre une fenêtre avec un seul bouton : il ouvre le site dans le navigateur,
+puis le ferme. Fermer la fenêtre ferme aussi le site, et plus rien ne tourne depuis le dossier du projet.
+
 ## Commandes
 
 | Commande | Effet |

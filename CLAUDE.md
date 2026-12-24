@@ -14,6 +14,8 @@ défaut, anglais), deux thèmes (clair par défaut, sombre). But : obtenir une a
 | Commandes | `npm run dev`, `npm run build`, `npm run check`, `npm test`, `npm run test:e2e` |
 
 ## Où trouver quoi
+- Ouvrir et fermer le site local sans terminal : `site.cmd` (fenêtre : `tools/site-button.ps1`, sans test automatique, à
+  essayer à la main après un changement)
 - Comprendre le code : `Documentation/architecture.md`
 - Ajouter ou modifier un projet, écrire une démo : `Documentation/development/demos.md`
 - Changer le CV, le contact, la disponibilité : `content/cv.yaml` et `content/profile.yaml`
